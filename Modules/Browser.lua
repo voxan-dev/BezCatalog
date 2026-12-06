@@ -365,6 +365,10 @@ function Browser:UpdateModel(boss)
   model:ToggleRightSpin(false)
   if creature ~= nil then
     model:SetCostumeToCreatureId(creature)
+    -- "Target" frames the whole creature (as in the Galactic Archive); "Paperdoll" fits humanoids.
+    -- The camera button switches between them and the choice is saved per creature.
+    model:SetCamera(Catalog.Options.Account.Cameras[tostring(creature)] or "Target")
+    model:SetData(creature)
     model:SetModelSequence(150)
     model:Show(true)
     panel:FindChild("BossModelName"):SetText(boss.name[Catalog:GetLocale()] or boss.name["enUS"])
@@ -375,8 +379,22 @@ function Browser:UpdateModel(boss)
     panel:FindChild("NoModelText"):SetText(L["noModel"])
     panel:FindChild("NoModelText"):Show(true)
   end
+  panel:FindChild("CameraButton"):Show(creature ~= nil)
   panel:FindChild("RotateLeft"):Show(creature ~= nil)
   panel:FindChild("RotateRight"):Show(creature ~= nil)
+end
+
+function Browser:OnCameraToggle()
+  local model = self.Window:FindChild("BossModel")
+  local creature = model:GetData()
+  if creature == nil then
+    return
+  end
+  local key = tostring(creature)
+  local cam = Catalog.Options.Account.Cameras[key] or "Target"
+  cam = (cam == "Target") and "Paperdoll" or "Target"
+  Catalog.Options.Account.Cameras[key] = cam
+  model:SetCamera(cam)
 end
 
 function Browser:OnRotateLeft()
