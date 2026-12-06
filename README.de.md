@@ -71,6 +71,8 @@ einem Jabbithole-Datendump erzeugt (Spielversion bis 7). Einschränkungen:
   („Primal Matrix BiS Lists TFP“, „Prime GA BiS Lists“, 2016/17). Die Item-IDs wurden per Name in der Item2-Tabelle des
   Clients nachgeschlagen. Für die Prime-Beute nennen die Listen nur die Instanz, daher gibt es je Dungeon einen Eintrag
   „Prime-Beute (Boss unbekannt)“. BiS-Listen enthalten nur die besten Items, keine vollständigen Beutetabellen.
+- Prime-Items gibt es im Client nur als Vorlage (Itemstufe 5). Bei Prime-Beute zeigt Catalog im Tooltip die Zweitwerte
+  bei einer wählbaren Itemstufe (130-150), berechnet mit der Formel der BiS-Liste (Abweichung 1-2 möglich).
 
 ## Datenbank neu erzeugen
 

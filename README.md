@@ -76,6 +76,8 @@ generated from a Jabbithole data dump (game versions up to 7). Limitations:
   ("Primal Matrix BiS Lists TFP", "Prime GA BiS Lists", 2016/17). Item ids were looked up by name in the client's
   Item2 table. The lists name only the instance for Prime dungeon loot, so it is one entry per dungeon,
   "Prime Loot (boss unknown)". BiS lists only contain the best items, not complete loot tables.
+- Prime items exist in the client only as templates (item level 5). For Prime loot, Catalog shows the budget-based
+  stats at a chosen item level (130-150) in the tooltip, computed with the BiS list formula (may differ by 1-2).
 
 ## Rebuilding the database
 

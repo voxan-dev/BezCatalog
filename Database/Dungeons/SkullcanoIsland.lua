@@ -189,6 +189,7 @@ Database.tEntries["SkullcanoIsland"] = {
         ["enUS"] = "Prime Loot (boss unknown)",
       },
       ["veteran"] = false,
+      ["prime"] = true,
       ["drops"] = {
         91419,
         91426,

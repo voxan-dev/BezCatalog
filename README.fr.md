@@ -71,6 +71,8 @@ La base d'origine date de 2014. Bay of Betrayal, Protogames Academy, Ultimate Pr
   de la communauté (« Primal Matrix BiS Lists TFP », « Prime GA BiS Lists », 2016/17). Les identifiants ont été cherchés
   par nom dans la table Item2 du client. Pour le butin Prime, les listes ne donnent que l'instance : une entrée par donjon,
   « Butin Prime (boss inconnu) ». Les listes BiS ne contiennent que les meilleurs objets, pas les tables de butin complètes.
+- Les objets Prime n'existent dans le client que comme modèles (niveau d'objet 5). Pour le butin Prime, Catalog affiche
+  dans l'infobulle les statistiques secondaires au niveau choisi (130-150), calculées avec la formule de la liste BiS (écart de 1-2 possible).
 
 ## Régénérer la base de données
 

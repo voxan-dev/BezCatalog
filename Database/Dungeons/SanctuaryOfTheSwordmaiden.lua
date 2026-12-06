@@ -319,6 +319,7 @@ Database.tEntries["SanctuaryOfTheSwordmaiden"] = {
         ["enUS"] = "Prime Loot (boss unknown)",
       },
       ["veteran"] = false,
+      ["prime"] = true,
       ["drops"] = {
         91417,
         91423,

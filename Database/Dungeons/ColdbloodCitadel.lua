@@ -19,6 +19,7 @@ Database.tEntries["ColdbloodCitadel"] = {
         ["enUS"] = "Prime Loot (boss unknown)",
       },
       ["veteran"] = false,
+      ["prime"] = true,
       ["drops"] = {
         91443,
         91459,

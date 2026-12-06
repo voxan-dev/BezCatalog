@@ -15,7 +15,8 @@ Catalog.Defaults = {
     },
     ["Scale"] = 1.0,
     ["Category"] = "dungeon",
-    ["Sort"] = "level"
+    ["Sort"] = "level",
+    ["PrimeLevel"] = 150
   },
   ["Character"] = {
     ["ItemTypes"] = {},
@@ -35,6 +36,8 @@ Catalog.Options = Catalog.Defaults
 local Database = Catalog:NewModule("Database")
 Database.tEntries = {}
 Database.tInfo = {}
+Database.tPrimeBudget = {}
+Database.tPrimeStats = {}
 
 function Catalog:OnInitialize()
   Apollo.RegisterSlashCommand("catalog", "Toggle", self:GetModule("Browser"))

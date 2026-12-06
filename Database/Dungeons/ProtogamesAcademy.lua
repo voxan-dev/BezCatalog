@@ -142,6 +142,7 @@ Database.tEntries["ProtogamesAcademy"] = {
         ["enUS"] = "Prime Loot (boss unknown)",
       },
       ["veteran"] = false,
+      ["prime"] = true,
       ["drops"] = {
         91418,
         91448,

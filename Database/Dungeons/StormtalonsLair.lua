@@ -144,6 +144,7 @@ Database.tEntries["StormtalonsLair"] = {
         ["enUS"] = "Prime Loot (boss unknown)",
       },
       ["veteran"] = false,
+      ["prime"] = true,
       ["drops"] = {
         91421,
         91428,

@@ -25,6 +25,7 @@
 
   <!-- Instance journal: levels, images, maps -->
   <Script Name="Database/Info.lua"/>
+  <Script Name="Database/Prime.lua"/>
 
   <!-- Adventures -->
   <Script Name="Database/Adventures/RiotInTheVoid.lua"/>

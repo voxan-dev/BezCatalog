@@ -272,6 +272,7 @@ Database.tEntries["UltimateProtogames"] = {
         ["enUS"] = "Prime Loot (boss unknown)",
       },
       ["veteran"] = false,
+      ["prime"] = true,
       ["drops"] = {
         91630,
         91672,

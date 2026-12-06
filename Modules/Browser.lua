@@ -434,6 +434,7 @@ function Browser:BuildItemList(boss)
   self.Window:FindChild("LootTitle"):SetText(Localized(boss.name))
   self.Window:FindChild("ModeText"):Show(boss.veteran == true)
   self.Window:FindChild("ModeButton"):Show(boss.veteran == true)
+  self:UpdatePrimeLevel()
   local all = self:GetBossItems(boss)
   -- Type filter: only types this boss drops
   self.TypeNames = {}
@@ -550,6 +551,66 @@ function Browser:OnToggleItemType(handler, control)
   else
     control:GetParent():FindChild("StatusIcon"):SetSprite("ClientSprites:LootCloseBox_Holo")
   end
+end
+
+-- ---------------------------------------------------------------- prime
+
+local knPrimeLevels = { 130, 135, 140, 145, 150 }
+local knFocusPool = 5
+
+function Browser:GetPrimeLevel()
+  local Database = Catalog:GetModule("Database")
+  local nLevel = Catalog.Options.Account.PrimeLevel
+  if Database.tPrimeBudget[nLevel] == nil then
+    nLevel = 150
+  end
+  return nLevel
+end
+
+function Browser:UpdatePrimeLevel()
+  local bPrime = self.Boss ~= nil and self.Boss.prime == true
+  local L = GetL()
+  local button = self.Window:FindChild("PrimeLevelButton")
+  button:Show(bPrime)
+  button:SetText(string.format(L["primeLevel"], self:GetPrimeLevel()))
+end
+
+function Browser:OnPrimeLevel(handler, control)
+  local nLevel = self:GetPrimeLevel()
+  local nNext = knPrimeLevels[1]
+  for i, n in ipairs(knPrimeLevels) do
+    if n == nLevel and knPrimeLevels[i + 1] then
+      nNext = knPrimeLevels[i + 1]
+    end
+  end
+  Catalog.Options.Account.PrimeLevel = nNext
+  self:UpdatePrimeLevel()
+end
+
+-- Stats of a Prime item at the chosen item level, as text for the tooltip (nil if not a Prime item)
+function Browser:GetPrimeText(item)
+  if self.Boss == nil or not self.Boss.prime then
+    return nil
+  end
+  local Database = Catalog:GetModule("Database")
+  local tStats = Database.tPrimeStats[item:GetItemId()]
+  local nLevel = self:GetPrimeLevel()
+  local fBudget = Database.tPrimeBudget[nLevel]
+  if tStats == nil or fBudget == nil then
+    return nil
+  end
+  local L = GetL()
+  local tLines = { string.format(L["primeStats"], nLevel) }
+  for i = 2, #tStats - 1, 2 do
+    local eProperty, fShare = tStats[i], tStats[i + 1]
+    local fValue = fBudget * tStats[1] * fShare
+    if eProperty == knFocusPool then
+      fValue = fValue * 0.15
+    end
+    local strName = Item.GetPropertyName(eProperty) or tostring(eProperty)
+    table.insert(tLines, string.format("%d %s", math.floor(fValue), strName))
+  end
+  return table.concat(tLines, "\n")
 end
 
 function Browser:OnModeChange(handler, control)
@@ -713,6 +774,7 @@ function Browser:OnGenerateTooltip(handler, control)
   Tooltip.GetItemTooltipForm(self, control, item, {
     bPrimary = true,
     bSelling = false,
-    itemCompare = equipped
+    itemCompare = equipped,
+    strAppend = self:GetPrimeText(item)
   })
 end

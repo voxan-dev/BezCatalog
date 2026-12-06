@@ -3,6 +3,7 @@
 - Redmoon Terror: Beute fuer alle 7 Bosse und die Zwischenbosse
 - Genetic Archives: aktuelle Item-IDs statt der alten Fassungen von 2014, fehlende BiS-Items bei ihren Bossen ergaenzt, neuer Eintrag "Herausforderungs-Beute"
 - Dungeons: Prime-Beute je Instanz als eigener Eintrag "Prime-Beute (Boss unbekannt)", da die Liste nur die Instanz nennt; Coldblood Citadel hat damit erstmals Beute
+- Prime-Beute: Knopf "Prime-Itemstufe" (130-150) unten in der Beuteliste; der Tooltip zeigt die Zweitwerte bei dieser Stufe, berechnet wie in der BiS-Liste (Budget x Slotfaktor x Anteil). Der Client kennt nur die Vorlage mit Stufe 5. Schilde und Gadgets ausgenommen
 - Home, Wunschliste, Suche und Dropdown liegen in einer eigenen Leiste ueber dem Hintergrund (die Knopfgrafiken waren verdeckt)
 - Instanz-Dropdown so hoch wie die Reiter, ueberlappt den Wunschliste-Knopf nicht mehr
 

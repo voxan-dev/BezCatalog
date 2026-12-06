@@ -161,6 +161,7 @@ Database.tEntries["RuinsOfKelVoreth"] = {
         ["enUS"] = "Prime Loot (boss unknown)",
       },
       ["veteran"] = false,
+      ["prime"] = true,
       ["drops"] = {
         91422,
         91432,

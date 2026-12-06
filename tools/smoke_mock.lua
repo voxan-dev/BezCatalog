@@ -69,7 +69,8 @@ local itemmt = { __index = {
   GetIcon = function() return "icon" end,
   GetItemId = function(s) return s.id end,
 } }
-Item = { CodeEnumItemQuality = Q, GetDataFromId = function(id) return setmetatable({ id = id }, itemmt) end }
+Item = { CodeEnumItemQuality = Q, GetDataFromId = function(id) return setmetatable({ id = id }, itemmt) end,
+  GetPropertyName = function(e) return "Prop"..e end }
 GameLib = { GetPlayerUnit = function() return { GetLevel = function() return 30 end } end, CodeEnumInputMouse = { Right = 1 }, CodeEnumAddonSaveLevel = { Character = 1, Account = 2 } }
 ZoneMapWindow = { CodeEnumDisplayMode = { Scaled = 2 } }
 function W:SetZone(id) self.zone = id end
@@ -138,5 +139,20 @@ for key, entry in pairs(Database.tEntries) do
     B:OnHome()
   end)
 end
+step("prime stats", function()
+  B:ShowInstance("SkullcanoIsland")
+  B:SelectTab("loot")
+  local list = B.Window:FindChild("BossList").children
+  B:OnBossSelect(nil, list[#list]:FindChild("BossButton"))
+  assert(B.Window:FindChild("PrimeLevelButton"):IsShown(), "prime button hidden")
+  Catalog.Options.Account.PrimeLevel = 150
+  local t = B:GetPrimeText(Item.GetDataFromId(91419))
+  assert(t and t:find("706 Prop29") and t:find("1059 Prop47"), "prime values: "..tostring(t))
+  B:OnPrimeLevel()
+  assert(Catalog.Options.Account.PrimeLevel == 130, "cycle")
+  B:OnBossSelect(nil, list[1]:FindChild("BossButton"))
+  assert(B:GetPrimeText(Item.GetDataFromId(91419)) == nil, "not prime boss")
+  assert(not B.Window:FindChild("PrimeLevelButton"):IsShown(), "prime button shown")
+end)
 step("close/open in instance", function() B:ShowInstance("StormtalonsLair"); B:Close(); B:Open() end)
 print("ERRORS", errors)
