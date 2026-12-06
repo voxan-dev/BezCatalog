@@ -11,7 +11,8 @@ Browser.ItemColor = {
   [Item.CodeEnumItemQuality.Artifact] = ApolloColor.new("ItemQuality_Artifact")
 }
 
-Browser.Cameras = { "Paperdoll", "Target", "Portrait", "Datachron" }
+-- Camera names used by Carbine's own addons; "HoverboardTarget" frames wide models (mounts)
+Browser.Cameras = { "Paperdoll", "Target", "HoverboardTarget", "Portrait", "Datachron" }
 
 function Browser:OnInitialize()
   self.Xml = XmlDoc.CreateFromFile("Forms/Browser.xml")
