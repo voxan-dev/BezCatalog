@@ -23,8 +23,7 @@
   <Form Name="Forms/Settings.xml"/>
   <Form Name="Forms/Wishlist.xml"/>
 
-  <!-- Boss models -->
-  <Script Name="Database/Models.lua"/>
+  <!-- Level ranges -->
   <Script Name="Database/Levels.lua"/>
 
   <!-- Adventures -->

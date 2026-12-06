@@ -13,8 +13,7 @@ Catalog.Defaults = {
       ["X"] = 100,
       ["Y"] = 100
     },
-    ["Scale"] = 1.0,
-    ["Cameras"] = {}
+    ["Scale"] = 1.0
   },
   ["Character"] = {
     ["ItemTypes"] = {},
@@ -33,7 +32,6 @@ Catalog.Options = Catalog.Defaults
 
 local Database = Catalog:NewModule("Database")
 Database.tEntries = {}
-Database.tModels = {}
 Database.tLevels = {}
 
 function Catalog:OnInitialize()

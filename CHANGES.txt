@@ -6,7 +6,6 @@
 - Bugfix: doppelte/kaputte Slash-Command-Registrierung im Browser entfernt
 - Skalierungsoption entfernt (bei grosser Skalierung waren Buttons nicht klickbar), Fenster immer 1.0
 - Neu: Protogames Academy und Ultimate Protogames (Dungeons) und Initialization Core Y-83 (Raid) aus Jabbithole-Daten; The Datascape befuellt; Bay of Betrayal (Adventure), Generator in tools/
-- Neu: Modell-Ansicht des Bosses rechts im Katalog (drehbar), Creature-IDs aus den Bezgelor-Instanzdaten
 - Inhalte nach Levelbereich sortiert, Level steht hinter dem Namen
 - Robuster: nil-Checks fuer OnRestore, unbekannte Item-IDs, Alert-Timer, Sound
 

@@ -28,7 +28,6 @@ Wer direkt aus dem Repo installiert: den Repo-Inhalt in den Ordner `Addons\Catal
 - **Shift + Rechtsklick**: Item im Chat verlinken
 - **Stern**: Item auf die Wunschliste; fällt es, erscheint ein Alarm
 - Item-Typen lassen sich über die Typ-Zeile ein- und ausblenden
-- Rechts zeigt ein drehbares 3D-Modell den gewählten Boss (Räume und Truhen haben keins)
 
 ## Enthaltene Inhalte
 
@@ -72,9 +71,6 @@ python3 tools/jabbithole_to_catalog.py ext/ .
 Der erste Schritt liest den SQL-Dump zeilenweise und schreibt nur die benötigten Tabellen als TSV.
 Der zweite erzeugt die Dateien unter `Database/`. Instanzen und Boss-Zuordnungen (Jabbithole-Creature-IDs)
 stehen oben in `tools/jabbithole_to_catalog.py` in `INSTANCES`. Neue Dateien müssen in der `toc.xml` eingetragen werden.
-
-Boss-Modelle: `python3 tools/catalog_models.py <bezgelor>/apps/bezgelor_data/priv/data/instances .` schreibt
-`Database/Models.lua` (Bossname → Creature2-ID aus Bezgelors clientbasierten Instanzdaten).
 
 ## Lizenz
 

@@ -11,9 +11,6 @@ Browser.ItemColor = {
   [Item.CodeEnumItemQuality.Artifact] = ApolloColor.new("ItemQuality_Artifact")
 }
 
--- Camera names used by Carbine's own addons; "HoverboardTarget" frames wide models (mounts)
-Browser.Cameras = { "Paperdoll", "Target", "HoverboardTarget", "Portrait", "Datachron" }
-
 function Browser:OnInitialize()
   self.Xml = XmlDoc.CreateFromFile("Forms/Browser.xml")
   if self.Xml == nil then
@@ -124,8 +121,7 @@ function Browser:BuildBossList(subcategory)
   local locale = Catalog:GetLocale()
   local list = self.Window:FindChild("BossList")
   list:DestroyChildren()
-  if subcategory == nil or #subcategory.bosses == 0 then
-    self:UpdateModel(nil)
+  if subcategory == nil then
     return
   end
   for _, boss in ipairs(subcategory.bosses) do
@@ -338,7 +334,6 @@ end
 function Browser:OnBossSelect(handler, control)
   local boss = control:GetParent():GetData()
   self:BuildItemList(boss)
-  self:UpdateModel(boss)
   self.Window:FindChild("ModeText"):Show(boss.veteran)
   self.Window:FindChild("ModeButton"):Show(boss.veteran)
 end
@@ -357,77 +352,6 @@ function Browser:OnMouseButtonDown(handler, control, button)
   elseif Apollo.IsShiftKeyDown() then
     Event_FireGenericEvent("ItemLink", item)
   end
-end
-
--- Model viewer: shows the selected boss (rooms, chests and loot groups have no creature)
-function Browser:UpdateModel(boss)
-  local Database = Catalog:GetModule("Database")
-  local L = Apollo.GetPackage("Gemini:Locale-1.0").tPackage:GetLocale("Catalog", true)
-  local panel = self.Window:FindChild("ModelPanel")
-  if panel == nil then
-    return
-  end
-  local model = panel:FindChild("BossModel")
-  local creature = nil
-  if boss ~= nil then
-    creature = boss.creature or Database.tModels[boss.name["enUS"]]
-  end
-  model:ToggleLeftSpin(false)
-  model:ToggleRightSpin(false)
-  if creature ~= nil then
-    model:SetCostumeToCreatureId(creature)
-    -- Addons only get the client's fixed cameras (none fits large creatures automatically).
-    -- The camera button cycles through them; the choice is saved per creature.
-    model:SetCamera(Catalog.Options.Account.Cameras[tostring(creature)] or "Paperdoll")
-    model:SetData(creature)
-    model:SetModelSequence(150)
-    model:Show(true)
-    panel:FindChild("BossModelName"):SetText(boss.name[Catalog:GetLocale()] or boss.name["enUS"])
-    panel:FindChild("NoModelText"):Show(false)
-  else
-    model:Show(false)
-    panel:FindChild("BossModelName"):SetText("")
-    panel:FindChild("NoModelText"):SetText(L["noModel"])
-    panel:FindChild("NoModelText"):Show(true)
-  end
-  panel:FindChild("CameraButton"):Show(creature ~= nil)
-  panel:FindChild("RotateLeft"):Show(creature ~= nil)
-  panel:FindChild("RotateRight"):Show(creature ~= nil)
-end
-
-function Browser:OnCameraToggle()
-  local model = self.Window:FindChild("BossModel")
-  local creature = model:GetData()
-  if creature == nil then
-    return
-  end
-  local key = tostring(creature)
-  local cam = Catalog.Options.Account.Cameras[key] or "Paperdoll"
-  local nIndex = 1
-  for i, name in ipairs(self.Cameras) do
-    if name == cam then
-      nIndex = i
-    end
-  end
-  cam = self.Cameras[(nIndex % #self.Cameras) + 1]
-  Catalog.Options.Account.Cameras[key] = cam
-  model:SetCamera(cam)
-end
-
-function Browser:OnRotateLeft()
-  self.Window:FindChild("BossModel"):ToggleRightSpin(true)
-end
-
-function Browser:OnRotateLeftCancel()
-  self.Window:FindChild("BossModel"):ToggleRightSpin(false)
-end
-
-function Browser:OnRotateRight()
-  self.Window:FindChild("BossModel"):ToggleLeftSpin(true)
-end
-
-function Browser:OnRotateRightCancel()
-  self.Window:FindChild("BossModel"):ToggleLeftSpin(false)
 end
 
 function Browser:OnToggleHidden(handler, control)
