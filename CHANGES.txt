@@ -5,6 +5,7 @@
 - Dungeons: Prime-Beute je Instanz als eigener Eintrag "Prime-Beute (Boss unbekannt)", da die Liste nur die Instanz nennt; Coldblood Citadel hat damit erstmals Beute
 - Prime-Beute: Knopf "Prime-Itemstufe" (130-150) unten in der Beuteliste; der Tooltip zeigt die Zweitwerte bei dieser Stufe, berechnet wie in der BiS-Liste (Budget x Slotfaktor x Anteil). Der Client kennt nur die Vorlage mit Stufe 5. Schilde und Gadgets ausgenommen
 - Home, Wunschliste, Suche und Dropdown liegen in einer eigenen Leiste ueber dem Hintergrund (die Knopfgrafiken waren verdeckt)
+- Fenstertitel "BezCatalog" statt des Client-Texts "Catalog"/"Catalogue"
 - Instanz-Dropdown so hoch wie die Reiter, ueberlappt den Wunschliste-Knopf nicht mehr
 
 1.3.0 (API 16)
