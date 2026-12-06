@@ -8,8 +8,8 @@ local Database = Catalog:GetModule("Database")
 --   maps:   MapZone ids of the instance levels for the map tab (from the Jabbithole zone table)
 -- Levels and ranges: Bezgelor instance data (apps/bezgelor_data/priv/data/instances, "level").
 Database.tInfo = {
-  ["HycrestInsurrection"] = { level = 15, range = "15+", maps = { 33 } },
-  ["RiotInTheVoid"] = { level = 20, range = "20+", maps = { 36 } },
+  ["HycrestInsurrection"] = { level = 15, range = "15+", image = "HycrestInsurrection", maps = { 33 } },
+  ["RiotInTheVoid"] = { level = 20, range = "20+", image = "RiotInTheVoid", maps = { 36 } },
   ["WarOfTheWilds"] = { level = 25, range = "25+", image = "WarOfTheWilds", maps = { 32 } },
   ["SiegeOfTempestRefuge"] = { level = 30, range = "30+", image = "SiegeOfTempestRefuge", maps = { 23 } },
   ["CrimelordsOfWhitevale"] = { level = 40, range = "40+", image = "CrimelordsOfWhitevale", maps = { 35 } },
