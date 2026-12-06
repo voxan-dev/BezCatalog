@@ -50,7 +50,7 @@ function Catalog:OnEnable()
 end
 
 function Catalog:OnInterfaceMenuListHasLoaded()
-  Event_FireGenericEvent("InterfaceMenuList_NewAddOn", "Catalog", {
+  Event_FireGenericEvent("InterfaceMenuList_NewAddOn", "BezCatalog", {
     "Catalog_ToggleBrowser",
     "",
     "IconSprites:Icon_Windows32_UI_CRB_InterfaceMenu_Lore"
