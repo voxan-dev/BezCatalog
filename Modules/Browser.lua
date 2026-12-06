@@ -609,7 +609,7 @@ function Browser:GetPrimeText(item)
       fValue = fValue * 0.15
     end
     local strName = Item.GetPropertyName(eProperty) or tostring(eProperty)
-    table.insert(tLines, string.format('<P Font="CRB_InterfaceMedium_B" TextColor="ff2fdc02">%d %s</P>', math.floor(fValue), strName))
+    table.insert(tLines, string.format('<P Font="CRB_InterfaceSmall" TextColor="ff42da00">%d %s</P>', math.floor(fValue), strName))
   end
   return table.concat(tLines, "")
 end
