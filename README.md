@@ -1,66 +1,77 @@
 # BezCatalog
 
-Loot-Katalog für WildStar (API 16), ähnlich wie AtlasLoot: zeigt für Adventures, Dungeons und Raids,
-welcher Boss welche Items droppt, und hat eine Wunschliste mit Alarm, wenn ein gewünschtes Item fällt.
-Gedacht für [Bezgelor](https://github.com/voxan-dev/bezgelor)-Server, läuft aber mit jedem Client auf API 16.
+**English** · [Deutsch](README.de.md) · [Français](README.fr.md)
 
-Basiert auf dem Addon **Catalog** von Zhevron (Thomas Lokshall, 2014, API 9).
+Loot catalog for WildStar (API 16), similar to AtlasLoot: shows which boss drops which items in adventures,
+dungeons and raids, and keeps a wishlist that alerts you when a wanted item drops.
+Made for [Bezgelor](https://github.com/voxan-dev/bezgelor) servers, but works with any API 16 client.
+
+Based on the **Catalog** addon by Zhevron (Thomas Lokshall, 2014, API 9).
 
 ## Installation
 
-1. Die Datei `Catalog-<Version>.zip` aus den [Releases](https://github.com/voxan-dev/BezCatalog/releases) laden.
-2. Entpacken nach `%APPDATA%\NCSOFT\WildStar\Addons\`, sodass dort ein Ordner `Catalog` mit der `toc.xml` liegt.
-3. Im Spiel `/reloadui` oder neu einloggen.
+1. Download `Catalog-<version>.zip` from the [releases](https://github.com/voxan-dev/BezCatalog/releases).
+2. Extract it to `%APPDATA%\NCSOFT\WildStar\Addons\`, so there is a `Catalog` folder containing `toc.xml`.
+3. In game, run `/reloadui` or log in again.
 
-Wer direkt aus dem Repo installiert: den Repo-Inhalt in den Ordner `Addons\Catalog` kopieren
-(der Ordner muss `Catalog` heißen). `tools/` und die Git-Dateien braucht das Spiel nicht.
+Installing straight from the repository: copy its contents into `Addons\Catalog`
+(the folder must be named `Catalog`). The game does not need `tools/` or the Git files.
 
-## Bedienung
+## Usage
 
-| Befehl | Wirkung |
+| Command | Effect |
 |---|---|
-| `/catalog` oder `/loot` | Katalog öffnen/schließen (auch über das Interface-Menü) |
-| `/catalogreset` | Fensterposition zurücksetzen |
+| `/catalog` or `/loot` | Open/close the catalog (also available from the interface menu) |
+| `/catalogreset` | Reset the window position |
 
-- **Strg + Rechtsklick** auf ein Item: Vorschau in der Umkleide (bzw. Deko-Vorschau)
-- **Shift + Rechtsklick**: Item im Chat verlinken
-- **Stern**: Item auf die Wunschliste; fällt es, erscheint ein Alarm
-- Item-Typen lassen sich über die Typ-Zeile ein- und ausblenden
+- **Ctrl + right-click** an item: preview in the dressing room (or decor preview)
+- **Shift + right-click**: link the item in chat
+- **Star**: add the item to the wishlist; an alert pops up when it drops
+- Item types can be shown or hidden from their type row
 
-## Enthaltene Inhalte
+## Included content
 
-| Typ | Inhalte |
+| Type | Content |
 |---|---|
 | Adventures | Riot in the Void, Hycrest Insurrection, War of the Wilds, Siege of Tempest Refuge, Crimelords of Whitevale, Malgrave Trail |
 | Dungeons | Stormtalon's Lair, Ruins of Kel Voreth, Skullcano Island, Sanctuary of the Swordmaiden, Protogames Academy, Ultimate Protogames |
 | Raids | Genetic Archives, The Datascape, Initialization Core Y-83 |
 
-Noch nicht enthalten: Redmoon Terror und Coldblood Citadel (keine Datenquelle).
+### Not included yet
 
-## Herkunft der Daten
+| Type | Content | Reason |
+|---|---|---|
+| Raid | Redmoon Terror | not in the Jabbithole dump (released after game version 7) |
+| Raid | Coldblood Citadel | not in the Jabbithole dump (released after game version 7) |
+| Adventure | Bay of Betrayal | data is in the dump, not added yet |
 
-Die Original-Datenbank stammt von 2014. Protogames Academy, Ultimate Protogames, Datascape und Y-83 sind aus
-einem Jabbithole-Datendump erzeugt (Spielversion bis 7). Einschränkungen:
+Within the covered instances, some bosses have no drops because Jabbithole never recorded them
+(e.g. Icebox Mk. 2 in Protogames Academy, Mondo's Monstrosity in Ultimate Protogames).
 
-- Loot-Tabellen lagen bei Carbine auf dem Server; der Client enthält keine Zuordnung Boss → Item.
-  Jabbithole ist crowd-sourced, Listen können also unvollständig sein.
-- Neue Einträge haben nur englische Namen.
-- Protogames Academy: Für die Zufallsbosse eines Raums ist der Loot nur bei einem Boss erfasst;
-  die anderen bekommen den Loot-Pool ihres Raums (Annahme).
-- Y-83: Loot ist nur raidweit erfasst und deshalb nach Itemlevel (106/116/120) gruppiert.
-- Datascape: nur Items ab Qualität „Exzellent“; die Elementar-Paare sind als „Elemental Guardians“ zusammengefasst.
+## Where the data comes from
 
-## Datenbank neu erzeugen
+The original database dates from 2014. Protogames Academy, Ultimate Protogames, The Datascape and Y-83 are
+generated from a Jabbithole data dump (game versions up to 7). Limitations:
+
+- Carbine kept loot tables on the server; the client has no boss → item mapping.
+  Jabbithole was crowd-sourced, so lists may be incomplete.
+- New entries only have English names.
+- Protogames Academy: loot was recorded for only one of a room's random bosses;
+  the others get their room's loot pool (assumption).
+- Y-83: loot was only recorded raid-wide, so it is grouped by item level (106/116/120).
+- The Datascape: only items of Excellent quality and above; the elemental pairs are combined as "Elemental Guardians".
+
+## Rebuilding the database
 
 ```bash
 python3 tools/jabbithole_extract.py jabbithole-dump.sql ext/
 python3 tools/jabbithole_to_catalog.py ext/ .
 ```
 
-Der erste Schritt liest den SQL-Dump zeilenweise und schreibt nur die benötigten Tabellen als TSV.
-Der zweite erzeugt die Dateien unter `Database/`. Instanzen und Boss-Zuordnungen (Jabbithole-Creature-IDs)
-stehen oben in `tools/jabbithole_to_catalog.py` in `INSTANCES`. Neue Dateien müssen in der `toc.xml` eingetragen werden.
+The first step streams the SQL dump line by line and writes only the needed tables as TSV.
+The second writes the files under `Database/`. Instances and boss mappings (Jabbithole creature ids)
+are configured in `INSTANCES` at the top of `tools/jabbithole_to_catalog.py`. New files must be added to `toc.xml`.
 
-## Lizenz
+## License
 
-GPL v3, siehe [LICENSE.txt](LICENSE.txt). Enthält die Bibliotheken GeminiAddon und GeminiLocale.
+GPL v3, see [LICENSE.txt](LICENSE.txt). Includes the GeminiAddon and GeminiLocale libraries.

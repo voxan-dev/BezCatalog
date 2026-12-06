@@ -1,0 +1,77 @@
+# BezCatalog
+
+[English](README.md) · **Deutsch** · [Français](README.fr.md)
+
+Loot-Katalog für WildStar (API 16), ähnlich wie AtlasLoot: zeigt für Adventures, Dungeons und Raids,
+welcher Boss welche Items droppt, und hat eine Wunschliste mit Alarm, wenn ein gewünschtes Item fällt.
+Gedacht für [Bezgelor](https://github.com/voxan-dev/bezgelor)-Server, läuft aber mit jedem Client auf API 16.
+
+Basiert auf dem Addon **Catalog** von Zhevron (Thomas Lokshall, 2014, API 9).
+
+## Installation
+
+1. Die Datei `Catalog-<Version>.zip` aus den [Releases](https://github.com/voxan-dev/BezCatalog/releases) laden.
+2. Entpacken nach `%APPDATA%\NCSOFT\WildStar\Addons\`, sodass dort ein Ordner `Catalog` mit der `toc.xml` liegt.
+3. Im Spiel `/reloadui` oder neu einloggen.
+
+Wer direkt aus dem Repo installiert: den Repo-Inhalt in den Ordner `Addons\Catalog` kopieren
+(der Ordner muss `Catalog` heißen). `tools/` und die Git-Dateien braucht das Spiel nicht.
+
+## Bedienung
+
+| Befehl | Wirkung |
+|---|---|
+| `/catalog` oder `/loot` | Katalog öffnen/schließen (auch über das Interface-Menü) |
+| `/catalogreset` | Fensterposition zurücksetzen |
+
+- **Strg + Rechtsklick** auf ein Item: Vorschau in der Umkleide (bzw. Deko-Vorschau)
+- **Shift + Rechtsklick**: Item im Chat verlinken
+- **Stern**: Item auf die Wunschliste; fällt es, erscheint ein Alarm
+- Item-Typen lassen sich über die Typ-Zeile ein- und ausblenden
+
+## Enthaltene Inhalte
+
+| Typ | Inhalte |
+|---|---|
+| Adventures | Riot in the Void, Hycrest Insurrection, War of the Wilds, Siege of Tempest Refuge, Crimelords of Whitevale, Malgrave Trail |
+| Dungeons | Stormtalon's Lair, Ruins of Kel Voreth, Skullcano Island, Sanctuary of the Swordmaiden, Protogames Academy, Ultimate Protogames |
+| Raids | Genetic Archives, The Datascape, Initialization Core Y-83 |
+
+### Noch nicht enthalten
+
+| Typ | Inhalt | Grund |
+|---|---|---|
+| Raid | Redmoon Terror | nicht im Jabbithole-Dump (erst nach Spielversion 7 erschienen) |
+| Raid | Coldblood Citadel | nicht im Jabbithole-Dump (erst nach Spielversion 7 erschienen) |
+| Adventure | Bay of Betrayal | Daten im Dump vorhanden, noch nicht eingepflegt |
+
+Bei den erfassten Instanzen fehlen außerdem Drops für einige Bosse, die Jabbithole nie aufgezeichnet hat
+(z. B. Icebox Mk. 2 in der Protogames Academy, Mondo's Monstrosity in Ultimate Protogames).
+
+## Herkunft der Daten
+
+Die Original-Datenbank stammt von 2014. Protogames Academy, Ultimate Protogames, Datascape und Y-83 sind aus
+einem Jabbithole-Datendump erzeugt (Spielversion bis 7). Einschränkungen:
+
+- Loot-Tabellen lagen bei Carbine auf dem Server; der Client enthält keine Zuordnung Boss → Item.
+  Jabbithole ist crowd-sourced, Listen können also unvollständig sein.
+- Neue Einträge haben nur englische Namen.
+- Protogames Academy: Für die Zufallsbosse eines Raums ist der Loot nur bei einem Boss erfasst;
+  die anderen bekommen den Loot-Pool ihres Raums (Annahme).
+- Y-83: Loot ist nur raidweit erfasst und deshalb nach Itemlevel (106/116/120) gruppiert.
+- Datascape: nur Items ab Qualität „Exzellent“; die Elementar-Paare sind als „Elemental Guardians“ zusammengefasst.
+
+## Datenbank neu erzeugen
+
+```bash
+python3 tools/jabbithole_extract.py jabbithole-dump.sql ext/
+python3 tools/jabbithole_to_catalog.py ext/ .
+```
+
+Der erste Schritt liest den SQL-Dump zeilenweise und schreibt nur die benötigten Tabellen als TSV.
+Der zweite erzeugt die Dateien unter `Database/`. Instanzen und Boss-Zuordnungen (Jabbithole-Creature-IDs)
+stehen oben in `tools/jabbithole_to_catalog.py` in `INSTANCES`. Neue Dateien müssen in der `toc.xml` eingetragen werden.
+
+## Lizenz
+
+GPL v3, siehe [LICENSE.txt](LICENSE.txt). Enthält die Bibliotheken GeminiAddon und GeminiLocale.
