@@ -3,6 +3,7 @@
 - Instanzansicht: Bossliste links, Reiter Uebersicht/Beute/Karte, Brotkrumen-Navigation mit Instanzwechsel
 - Suche (Instanzen auf der Startseite, Beute in der Instanz), Filter nach Gegenstandsart
 - Instanzbilder (Images/*.tga, CatalogImages.xml), Karte ueber das ZoneMapWindow des Clients (experimentell)
+- Strg + Rechtsklick oeffnet jetzt die Gegenstandsvorschau (vorher nur das Kontextmenue)
 - Redmoon Terror mit Bossliste (noch ohne Beute), Coldblood Citadel (Dungeon) als Kachel (Bosse und Beute fehlen); Database/Levels.lua -> Database/Info.lua
 
 1.2.0 (API 16)
