@@ -1,0 +1,20 @@
+1.2.0 (API 16)
+- toc.xml: APIVersion 9 -> 16, Version-Attribut ergaenzt
+- Wishlist-Alarm: veraltetes Event LootedItem durch ChannelUpdate_Loot ersetzt
+- Item-IDs ueber item:GetItemId() statt GetDetailedInfo().tPrimary.nId
+- Bugfix: Wunschliste-Hinzufuegen griff auf nicht existierendes Catalog.Wishlist zu
+- Bugfix: doppelte/kaputte Slash-Command-Registrierung im Browser entfernt
+- Skalierungsoption entfernt (bei grosser Skalierung waren Buttons nicht klickbar), Fenster immer 1.0
+- Neu: Protogames Academy und Ultimate Protogames (Dungeons) und Initialization Core Y-83 (Raid) aus Jabbithole-Daten, Generator in tools/
+- Robuster: nil-Checks fuer OnRestore, unbekannte Item-IDs, Alert-Timer, Sound
+
+lightweight tag 23a3c9b33d88f4a146ae481cad6a9e19e722f79e 1.1.5
+Author:	Thomas Lokshall <thomas@lokshall.no>
+Date:	Tue Oct 28 09:19:07 2014 +0100
+
+commit 23a3c9b33d88f4a146ae481cad6a9e19e722f79e
+Author: Thomas Lokshall <thomas@lokshall.no>
+Date:   Tue Oct 28 09:19:07 2014 +0100
+
+    Database updated
+

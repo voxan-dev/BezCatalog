@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Addon Author="Zhevron" APIVersion="16" Name="Catalog" Version="1.2.0" Description="Dungeon and raid loot catalog">
+  <!-- Libs -->
+  <Script Name="Libs/GeminiAddon/GeminiAddon.lua"/>
+  <Script Name="Libs/GeminiLocale/GeminiLocale.lua"/>
+
+  <!-- Main -->
+  <Script Name="Catalog.lua"/>
+
+  <!-- Modules -->
+  <Script Name="Modules/Browser.lua"/>
+  <Script Name="Modules/Settings.lua"/>
+  <Script Name="Modules/Utility.lua"/>
+  <Script Name="Modules/Wishlist.lua"/>
+
+  <!-- Locales -->
+  <Script Name="Locales/English.lua"/>
+  <Script Name="Locales/German.lua"/>
+  <Script Name="Locales/French.lua"/>
+
+  <!-- Forms -->
+  <Form Name="Forms/Browser.xml"/>
+  <Form Name="Forms/Settings.xml"/>
+  <Form Name="Forms/Wishlist.xml"/>
+
+  <!-- Adventures -->
+  <Script Name="Database/Adventures/RiotInTheVoid.lua"/>
+  <Script Name="Database/Adventures/HycrestInsurrection.lua"/>
+  <Script Name="Database/Adventures/WarOfTheWilds.lua"/>
+  <Script Name="Database/Adventures/SiegeOfTempestRefuge.lua"/>
+  <Script Name="Database/Adventures/CrimelordsOfWhitevale.lua"/>
+  <Script Name="Database/Adventures/MalgraveTrail.lua"/>
+
+  <!-- Dungeons -->
+  <Script Name="Database/Dungeons/StormtalonsLair.lua"/>
+  <Script Name="Database/Dungeons/RuinsOfKelVoreth.lua"/>
+  <Script Name="Database/Dungeons/SkullcanoIsland.lua"/>
+  <Script Name="Database/Dungeons/SanctuaryOfTheSwordmaiden.lua"/>
+  <Script Name="Database/Dungeons/ProtogamesAcademy.lua"/>
+  <Script Name="Database/Dungeons/UltimateProtogames.lua"/>
+
+  <!-- Raids -->
+  <Script Name="Database/Raids/GeneticArchives.lua"/>
+  <Script Name="Database/Raids/TheDatascape.lua"/>
+  <Script Name="Database/Raids/InitializationCoreY83.lua"/>
+</Addon>

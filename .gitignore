@@ -1,0 +1,4 @@
+# Backups and local data
+*.tar.gz
+_data/
+__pycache__/
