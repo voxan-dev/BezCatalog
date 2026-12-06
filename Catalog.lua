@@ -34,6 +34,7 @@ Catalog.Options = Catalog.Defaults
 local Database = Catalog:NewModule("Database")
 Database.tEntries = {}
 Database.tModels = {}
+Database.tLevels = {}
 
 function Catalog:OnInitialize()
   Apollo.RegisterSlashCommand("catalog", "Toggle", self:GetModule("Browser"))

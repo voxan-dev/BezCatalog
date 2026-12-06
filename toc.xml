@@ -25,6 +25,7 @@
 
   <!-- Boss models -->
   <Script Name="Database/Models.lua"/>
+  <Script Name="Database/Levels.lua"/>
 
   <!-- Adventures -->
   <Script Name="Database/Adventures/RiotInTheVoid.lua"/>

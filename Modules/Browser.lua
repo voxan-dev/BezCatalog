@@ -92,16 +92,24 @@ function Browser:BuildSubcategoryList()
   local list = self.Window:FindChild("SubcategoryList")
   list:DestroyChildren()
   local entries = {}
-  for _, entry in pairs(Database.tEntries) do
+  for key, entry in pairs(Database.tEntries) do
     if entry.type == self.Window:FindChild("CategoryButton"):GetData() then
       local tbl = Utility:TableCopyRecursive(entry)
-      tbl.name = entry.name[locale]
+      tbl.name = entry.name[locale] or entry.name["enUS"]
+      tbl.level = Database.tLevels[key] or 50
       table.insert(entries, tbl)
     end
   end
-  for name, entry in Utility:TableSortPairs(entries, "name") do
+  -- Sort by level range, then by name
+  table.sort(entries, function(a, b)
+    if a.level ~= b.level then
+      return a.level < b.level
+    end
+    return a.name < b.name
+  end)
+  for _, entry in ipairs(entries) do
     local form = Apollo.LoadForm(self.Xml, "Subcategory", list, self)
-    form:SetText(name)
+    form:SetText(entry.name.." ("..entry.level..")")
     form:SetData(entry)
   end
   list:ArrangeChildrenVert()
@@ -365,9 +373,9 @@ function Browser:UpdateModel(boss)
   model:ToggleRightSpin(false)
   if creature ~= nil then
     model:SetCostumeToCreatureId(creature)
-    -- "Target" frames the whole creature (as in the Galactic Archive); "Paperdoll" fits humanoids.
-    -- The camera button switches between them and the choice is saved per creature.
-    model:SetCamera(Catalog.Options.Account.Cameras[tostring(creature)] or "Target")
+    -- Addons only get the client's fixed cameras: "Paperdoll" (full body, sized for humanoids;
+    -- the mouse wheel zooms) and "Portrait" (head). The button switches, saved per creature.
+    model:SetCamera(Catalog.Options.Account.Cameras[tostring(creature)] or "Paperdoll")
     model:SetData(creature)
     model:SetModelSequence(150)
     model:Show(true)
@@ -391,8 +399,8 @@ function Browser:OnCameraToggle()
     return
   end
   local key = tostring(creature)
-  local cam = Catalog.Options.Account.Cameras[key] or "Target"
-  cam = (cam == "Target") and "Paperdoll" or "Target"
+  local cam = Catalog.Options.Account.Cameras[key] or "Paperdoll"
+  cam = (cam == "Paperdoll") and "Portrait" or "Paperdoll"
   Catalog.Options.Account.Cameras[key] = cam
   model:SetCamera(cam)
 end

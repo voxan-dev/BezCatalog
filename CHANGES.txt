@@ -7,6 +7,7 @@
 - Skalierungsoption entfernt (bei grosser Skalierung waren Buttons nicht klickbar), Fenster immer 1.0
 - Neu: Protogames Academy und Ultimate Protogames (Dungeons) und Initialization Core Y-83 (Raid) aus Jabbithole-Daten; The Datascape befuellt; Bay of Betrayal (Adventure), Generator in tools/
 - Neu: Modell-Ansicht des Bosses rechts im Katalog (drehbar), Creature-IDs aus den Bezgelor-Instanzdaten
+- Inhalte nach Levelbereich sortiert, Level steht hinter dem Namen
 - Robuster: nil-Checks fuer OnRestore, unbekannte Item-IDs, Alert-Timer, Sound
 
 lightweight tag 23a3c9b33d88f4a146ae481cad6a9e19e722f79e 1.1.5
