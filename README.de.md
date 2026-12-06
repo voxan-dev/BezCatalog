@@ -33,7 +33,7 @@ Wer direkt aus dem Repo installiert: den Repo-Inhalt in den Ordner `Addons\Catal
 
 | Typ | Inhalte |
 |---|---|
-| Adventures | Riot in the Void, Hycrest Insurrection, War of the Wilds, Siege of Tempest Refuge, Crimelords of Whitevale, Malgrave Trail |
+| Adventures | Riot in the Void, Hycrest Insurrection, War of the Wilds, Siege of Tempest Refuge, Crimelords of Whitevale, Malgrave Trail, Bay of Betrayal |
 | Dungeons | Stormtalon's Lair, Ruins of Kel Voreth, Skullcano Island, Sanctuary of the Swordmaiden, Protogames Academy, Ultimate Protogames |
 | Raids | Genetic Archives, The Datascape, Initialization Core Y-83 |
 
@@ -43,14 +43,13 @@ Wer direkt aus dem Repo installiert: den Repo-Inhalt in den Ordner `Addons\Catal
 |---|---|---|
 | Raid | Redmoon Terror | nicht im Jabbithole-Dump (erst nach Spielversion 7 erschienen) |
 | Raid | Coldblood Citadel | nicht im Jabbithole-Dump (erst nach Spielversion 7 erschienen) |
-| Adventure | Bay of Betrayal | Daten im Dump vorhanden, noch nicht eingepflegt |
 
 Bei den erfassten Instanzen fehlen außerdem Drops für einige Bosse, die Jabbithole nie aufgezeichnet hat
 (z. B. Icebox Mk. 2 in der Protogames Academy, Mondo's Monstrosity in Ultimate Protogames).
 
 ## Herkunft der Daten
 
-Die Original-Datenbank stammt von 2014. Protogames Academy, Ultimate Protogames, Datascape und Y-83 sind aus
+Die Original-Datenbank stammt von 2014. Bay of Betrayal, Protogames Academy, Ultimate Protogames, Datascape und Y-83 sind aus
 einem Jabbithole-Datendump erzeugt (Spielversion bis 7). Einschränkungen:
 
 - Loot-Tabellen lagen bei Carbine auf dem Server; der Client enthält keine Zuordnung Boss → Item.
@@ -59,6 +58,7 @@ einem Jabbithole-Datendump erzeugt (Spielversion bis 7). Einschränkungen:
 - Protogames Academy: Für die Zufallsbosse eines Raums ist der Loot nur bei einem Boss erfasst;
   die anderen bekommen den Loot-Pool ihres Raums (Annahme).
 - Y-83: Loot ist nur raidweit erfasst und deshalb nach Itemlevel (106/116/120) gruppiert.
+- Bay of Betrayal: Die zufälligen Leutnants sind in einem Eintrag zusammengefasst; für Calidor Antevian ist keine Ausrüstung erfasst.
 - Datascape: nur Items ab Qualität „Exzellent“; die Elementar-Paare sind als „Elemental Guardians“ zusammengefasst.
 
 ## Datenbank neu erzeugen

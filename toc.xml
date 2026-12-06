@@ -30,6 +30,7 @@
   <Script Name="Database/Adventures/SiegeOfTempestRefuge.lua"/>
   <Script Name="Database/Adventures/CrimelordsOfWhitevale.lua"/>
   <Script Name="Database/Adventures/MalgraveTrail.lua"/>
+  <Script Name="Database/Adventures/BayOfBetrayal.lua"/>
 
   <!-- Dungeons -->
   <Script Name="Database/Dungeons/StormtalonsLair.lua"/>

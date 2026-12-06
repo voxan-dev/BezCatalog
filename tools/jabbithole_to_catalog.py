@@ -12,6 +12,19 @@ csv.field_size_limit(10**9)
 
 INSTANCES = [
     {
+        "key": "BayOfBetrayal", "type": "adventure", "file": "Adventures/BayOfBetrayal.lua",
+        "name": "Bay of Betrayal",
+        "bosses": [
+            # Random lieutenants (rank 5) in the bay, the Stalker's Den and the Elder Vault
+            ("Lieutenants", [31507, 31591, 31743, 31383, 31381, 31765, 31435, 31513, 31447, 31527, 31458,
+                             31456, 31301, 31560, 31528, 31328, 31510, 31559, 32130, 31766, 31373,
+                             31440, 31441, 31445, 31450, 31452, 31453, 31457, 31461, 32149, 32150,
+                             32151, 32354, 32457]),
+            ("Calidor Antevian", [31393, 31385]),
+            ("End Chest", [31378]),
+        ],
+    },
+    {
         "key": "ProtogamesAcademy", "type": "dungeon", "file": "Dungeons/ProtogamesAcademy.lua",
         "name": "Protogames Academy", "keep_empty": True,
         "bosses": [

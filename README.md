@@ -33,7 +33,7 @@ Installing straight from the repository: copy its contents into `Addons\Catalog`
 
 | Type | Content |
 |---|---|
-| Adventures | Riot in the Void, Hycrest Insurrection, War of the Wilds, Siege of Tempest Refuge, Crimelords of Whitevale, Malgrave Trail |
+| Adventures | Riot in the Void, Hycrest Insurrection, War of the Wilds, Siege of Tempest Refuge, Crimelords of Whitevale, Malgrave Trail, Bay of Betrayal |
 | Dungeons | Stormtalon's Lair, Ruins of Kel Voreth, Skullcano Island, Sanctuary of the Swordmaiden, Protogames Academy, Ultimate Protogames |
 | Raids | Genetic Archives, The Datascape, Initialization Core Y-83 |
 
@@ -43,14 +43,13 @@ Installing straight from the repository: copy its contents into `Addons\Catalog`
 |---|---|---|
 | Raid | Redmoon Terror | not in the Jabbithole dump (released after game version 7) |
 | Raid | Coldblood Citadel | not in the Jabbithole dump (released after game version 7) |
-| Adventure | Bay of Betrayal | data is in the dump, not added yet |
 
 Within the covered instances, some bosses have no drops because Jabbithole never recorded them
 (e.g. Icebox Mk. 2 in Protogames Academy, Mondo's Monstrosity in Ultimate Protogames).
 
 ## Where the data comes from
 
-The original database dates from 2014. Protogames Academy, Ultimate Protogames, The Datascape and Y-83 are
+The original database dates from 2014. Bay of Betrayal, Protogames Academy, Ultimate Protogames, The Datascape and Y-83 are
 generated from a Jabbithole data dump (game versions up to 7). Limitations:
 
 - Carbine kept loot tables on the server; the client has no boss → item mapping.
@@ -59,6 +58,7 @@ generated from a Jabbithole data dump (game versions up to 7). Limitations:
 - Protogames Academy: loot was recorded for only one of a room's random bosses;
   the others get their room's loot pool (assumption).
 - Y-83: loot was only recorded raid-wide, so it is grouped by item level (106/116/120).
+- Bay of Betrayal: the random lieutenants are combined into one entry; Calidor Antevian has no recorded gear drops.
 - The Datascape: only items of Excellent quality and above; the elemental pairs are combined as "Elemental Guardians".
 
 ## Rebuilding the database

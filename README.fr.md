@@ -33,7 +33,7 @@ Installation directe depuis le dépôt : copiez son contenu dans `Addons\Catalog
 
 | Type | Contenu |
 |---|---|
-| Aventures | Riot in the Void, Hycrest Insurrection, War of the Wilds, Siege of Tempest Refuge, Crimelords of Whitevale, Malgrave Trail |
+| Aventures | Riot in the Void, Hycrest Insurrection, War of the Wilds, Siege of Tempest Refuge, Crimelords of Whitevale, Malgrave Trail, Bay of Betrayal |
 | Donjons | Stormtalon's Lair, Ruins of Kel Voreth, Skullcano Island, Sanctuary of the Swordmaiden, Protogames Academy, Ultimate Protogames |
 | Raids | Genetic Archives, The Datascape, Initialization Core Y-83 |
 
@@ -43,14 +43,13 @@ Installation directe depuis le dépôt : copiez son contenu dans `Addons\Catalog
 |---|---|---|
 | Raid | Redmoon Terror | absent du dump Jabbithole (sorti après la version 7 du jeu) |
 | Raid | Coldblood Citadel | absent du dump Jabbithole (sorti après la version 7 du jeu) |
-| Aventure | Bay of Betrayal | données présentes dans le dump, pas encore ajoutées |
 
 Dans les instances couvertes, certains boss n'ont aucun butin car Jabbithole ne l'a jamais enregistré
 (par ex. Icebox Mk. 2 dans Protogames Academy, Mondo's Monstrosity dans Ultimate Protogames).
 
 ## Origine des données
 
-La base d'origine date de 2014. Protogames Academy, Ultimate Protogames, The Datascape et Y-83 sont générés
+La base d'origine date de 2014. Bay of Betrayal, Protogames Academy, Ultimate Protogames, The Datascape et Y-83 sont générés
 à partir d'un dump de données Jabbithole (versions du jeu jusqu'à 7). Limites :
 
 - Carbine gardait les tables de butin côté serveur ; le client ne contient aucune correspondance boss → objet.
@@ -59,6 +58,7 @@ La base d'origine date de 2014. Protogames Academy, Ultimate Protogames, The Dat
 - Protogames Academy : le butin n'a été enregistré que pour un seul des boss aléatoires d'une salle ;
   les autres reçoivent le butin de leur salle (hypothèse).
 - Y-83 : le butin n'a été enregistré que pour le raid entier, il est donc groupé par niveau d'objet (106/116/120).
+- Bay of Betrayal : les lieutenants aléatoires sont regroupés en une entrée ; aucun équipement n'est enregistré pour Calidor Antevian.
 - The Datascape : seulement les objets de qualité Excellente ou plus ; les paires élémentaires sont regroupées sous « Elemental Guardians ».
 
 ## Régénérer la base de données
