@@ -28,7 +28,7 @@ Wer direkt aus dem Repo installiert: den Repo-Inhalt in den Ordner `Addons\Catal
 - **Shift + Rechtsklick**: Item im Chat verlinken
 - **Stern**: Item auf die Wunschliste; fällt es, erscheint ein Alarm
 - Item-Typen lassen sich über die Typ-Zeile ein- und ausblenden
-- Rechts zeigt ein drehbares 3D-Modell den gewählten Boss (Räume und Truhen haben keins)
+- Rechts zeigt ein drehbares 3D-Modell den gewählten Boss (Räume und Truhen haben keins); "3D" klappt es ein, "+" öffnet ein großes, frei skalierbares Modellfenster
 
 ## Enthaltene Inhalte
 
