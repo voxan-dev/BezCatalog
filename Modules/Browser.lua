@@ -11,6 +11,8 @@ Browser.ItemColor = {
   [Item.CodeEnumItemQuality.Artifact] = ApolloColor.new("ItemQuality_Artifact")
 }
 
+Browser.Cameras = { "Paperdoll", "Target", "Portrait", "Datachron" }
+
 function Browser:OnInitialize()
   self.Xml = XmlDoc.CreateFromFile("Forms/Browser.xml")
   if self.Xml == nil then
@@ -373,8 +375,8 @@ function Browser:UpdateModel(boss)
   model:ToggleRightSpin(false)
   if creature ~= nil then
     model:SetCostumeToCreatureId(creature)
-    -- Addons only get the client's fixed cameras: "Paperdoll" (full body, sized for humanoids;
-    -- the mouse wheel zooms) and "Portrait" (head). The button switches, saved per creature.
+    -- Addons only get the client's fixed cameras (none fits large creatures automatically).
+    -- The camera button cycles through them; the choice is saved per creature.
     model:SetCamera(Catalog.Options.Account.Cameras[tostring(creature)] or "Paperdoll")
     model:SetData(creature)
     model:SetModelSequence(150)
@@ -400,7 +402,13 @@ function Browser:OnCameraToggle()
   end
   local key = tostring(creature)
   local cam = Catalog.Options.Account.Cameras[key] or "Paperdoll"
-  cam = (cam == "Paperdoll") and "Portrait" or "Paperdoll"
+  local nIndex = 1
+  for i, name in ipairs(self.Cameras) do
+    if name == cam then
+      nIndex = i
+    end
+  end
+  cam = self.Cameras[(nIndex % #self.Cameras) + 1]
   Catalog.Options.Account.Cameras[key] = cam
   model:SetCamera(cam)
 end

@@ -23,7 +23,8 @@ def creature_id(v):
     if isinstance(v, int):
         return v
     if isinstance(v, dict):
-        return v.get("veteran") or v.get("normal") or next((x for x in v.values() if isinstance(x, int)), None)
+        # normal first: some veteran variants have no model of their own
+        return v.get("normal") or v.get("veteran") or next((x for x in v.values() if isinstance(x, int)), None)
     return None
 
 def build_index(inst_dir):
