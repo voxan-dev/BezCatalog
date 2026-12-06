@@ -19,6 +19,13 @@ Installation directe depuis le dépôt : copiez son contenu dans `Addons\Catalog
 
 ## Utilisation
 
+Le catalogue fonctionne comme un journal d'instances : la page d'accueil affiche les aventures, donjons et raids sous forme de vignettes
+(onglets en bas, tri par niveau ou par nom, couleur du niveau : rouge = trop bas, vert = adapté, gris = trivial).
+Un clic sur une vignette ouvre l'instance avec ses boss à gauche et les onglets **Aperçu**, **Butin** et **Carte**
+à droite. La recherche filtre les vignettes sur la page d'accueil et le butin dans une instance ;
+le butin peut aussi être filtré par type d'objet.
+
+
 | Commande | Effet |
 |---|---|
 | `/catalog` ou `/loot` | Ouvrir/fermer le catalogue (aussi depuis le menu de l'interface) |
@@ -28,6 +35,7 @@ Installation directe depuis le dépôt : copiez son contenu dans `Addons\Catalog
 - **Maj + clic droit** : lier l'objet dans le chat
 - **Étoile** : ajouter l'objet à la liste de souhaits ; une alerte s'affiche quand il tombe
 - Les types d'objets peuvent être affichés ou masqués depuis leur ligne de type
+- L'onglet Carte affiche la carte d'instance du client (expérimental ; changer de niveau avec les flèches)
 
 ## Contenu inclus
 
@@ -35,14 +43,14 @@ Installation directe depuis le dépôt : copiez son contenu dans `Addons\Catalog
 |---|---|
 | Aventures | Riot in the Void, Hycrest Insurrection, War of the Wilds, Siege of Tempest Refuge, Crimelords of Whitevale, Malgrave Trail, Bay of Betrayal |
 | Donjons | Stormtalon's Lair, Ruins of Kel Voreth, Skullcano Island, Sanctuary of the Swordmaiden, Protogames Academy, Ultimate Protogames |
-| Raids | Genetic Archives, The Datascape, Initialization Core Y-83 |
+| Raids | Genetic Archives, The Datascape, Initialization Core Y-83, Redmoon Terror (boss uniquement), Coldblood Citadel (nom uniquement) |
 
 ### Pas encore inclus
 
 | Type | Contenu | Raison |
 |---|---|---|
-| Raid | Redmoon Terror | absent du dump Jabbithole (sorti après la version 7 du jeu) |
-| Raid | Coldblood Citadel | absent du dump Jabbithole (sorti après la version 7 du jeu) |
+| Raid | Redmoon Terror (butin) | les boss sont listés, mais le raid est absent du dump Jabbithole (sorti après la version 7 du jeu) |
+| Raid | Coldblood Citadel (boss, butin) | absent du dump Jabbithole (sorti après la version 7 du jeu) |
 
 Dans les instances couvertes, certains boss n'ont aucun butin car Jabbithole ne l'a jamais enregistré
 (par ex. Icebox Mk. 2 dans Protogames Academy, Mondo's Monstrosity dans Ultimate Protogames).

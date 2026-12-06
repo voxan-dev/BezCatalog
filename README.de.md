@@ -19,6 +19,13 @@ Wer direkt aus dem Repo installiert: den Repo-Inhalt in den Ordner `Addons\Catal
 
 ## Bedienung
 
+Der Katalog funktioniert wie ein Instanz-Journal: Die Startseite zeigt Adventures, Dungeons und Raids als Kacheln
+(Reiter unten, sortiert nach Stufe oder Name, Stufenfarbe: rot = zu niedrig, grün = passend, grau = trivial).
+Ein Klick auf eine Kachel öffnet die Instanz mit den Bossen links und den Reitern **Übersicht**, **Beute** und **Karte**
+rechts. Die Suche filtert auf der Startseite die Kacheln und in einer Instanz die Beute;
+die Beute lässt sich zusätzlich nach Gegenstandsart filtern.
+
+
 | Befehl | Wirkung |
 |---|---|
 | `/catalog` oder `/loot` | Katalog öffnen/schließen (auch über das Interface-Menü) |
@@ -28,6 +35,7 @@ Wer direkt aus dem Repo installiert: den Repo-Inhalt in den Ordner `Addons\Catal
 - **Shift + Rechtsklick**: Item im Chat verlinken
 - **Stern**: Item auf die Wunschliste; fällt es, erscheint ein Alarm
 - Item-Typen lassen sich über die Typ-Zeile ein- und ausblenden
+- Der Karten-Reiter zeigt die Instanzkarte des Clients (experimentell; Ebenen mit den Pfeilen wechseln)
 
 ## Enthaltene Inhalte
 
@@ -35,14 +43,14 @@ Wer direkt aus dem Repo installiert: den Repo-Inhalt in den Ordner `Addons\Catal
 |---|---|
 | Adventures | Riot in the Void, Hycrest Insurrection, War of the Wilds, Siege of Tempest Refuge, Crimelords of Whitevale, Malgrave Trail, Bay of Betrayal |
 | Dungeons | Stormtalon's Lair, Ruins of Kel Voreth, Skullcano Island, Sanctuary of the Swordmaiden, Protogames Academy, Ultimate Protogames |
-| Raids | Genetic Archives, The Datascape, Initialization Core Y-83 |
+| Raids | Genetic Archives, The Datascape, Initialization Core Y-83, Redmoon Terror (nur Bosse), Coldblood Citadel (nur Name) |
 
 ### Noch nicht enthalten
 
 | Typ | Inhalt | Grund |
 |---|---|---|
-| Raid | Redmoon Terror | nicht im Jabbithole-Dump (erst nach Spielversion 7 erschienen) |
-| Raid | Coldblood Citadel | nicht im Jabbithole-Dump (erst nach Spielversion 7 erschienen) |
+| Raid | Redmoon Terror (Beute) | Bosse sind aufgeführt, der Raid ist aber nicht im Jabbithole-Dump (erst nach Spielversion 7 erschienen) |
+| Raid | Coldblood Citadel (Bosse, Beute) | nicht im Jabbithole-Dump (erst nach Spielversion 7 erschienen) |
 
 Bei den erfassten Instanzen fehlen außerdem Drops für einige Bosse, die Jabbithole nie aufgezeichnet hat
 (z. B. Icebox Mk. 2 in der Protogames Academy, Mondo's Monstrosity in Ultimate Protogames).

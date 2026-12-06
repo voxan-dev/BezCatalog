@@ -2,7 +2,7 @@ local Catalog = Apollo.GetPackage("Gemini:Addon-1.1").tPackage:NewAddon("Catalog
 
 Catalog.Version = {
   ["Major"] = 1,
-  ["Minor"] = 2,
+  ["Minor"] = 3,
   ["Build"] = 0
 }
 
@@ -13,7 +13,9 @@ Catalog.Defaults = {
       ["X"] = 100,
       ["Y"] = 100
     },
-    ["Scale"] = 1.0
+    ["Scale"] = 1.0,
+    ["Category"] = "dungeon",
+    ["Sort"] = "level"
   },
   ["Character"] = {
     ["ItemTypes"] = {},
@@ -32,7 +34,7 @@ Catalog.Options = Catalog.Defaults
 
 local Database = Catalog:NewModule("Database")
 Database.tEntries = {}
-Database.tLevels = {}
+Database.tInfo = {}
 
 function Catalog:OnInitialize()
   Apollo.RegisterSlashCommand("catalog", "Toggle", self:GetModule("Browser"))

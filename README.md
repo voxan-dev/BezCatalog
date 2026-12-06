@@ -19,6 +19,13 @@ Installing straight from the repository: copy its contents into `Addons\Catalog`
 
 ## Usage
 
+The catalog works like an instance journal: the start page shows adventures, dungeons and raids as tiles
+(tabs at the bottom, sorted by level or name, level colour: red = too low, green = fitting, grey = trivial).
+Clicking a tile opens the instance with its bosses on the left and the tabs **Overview**, **Loot** and **Map**
+on the right. The search box filters the tiles on the start page and the loot inside an instance;
+the loot can also be filtered by item type.
+
+
 | Command | Effect |
 |---|---|
 | `/catalog` or `/loot` | Open/close the catalog (also available from the interface menu) |
@@ -28,6 +35,7 @@ Installing straight from the repository: copy its contents into `Addons\Catalog`
 - **Shift + right-click**: link the item in chat
 - **Star**: add the item to the wishlist; an alert pops up when it drops
 - Item types can be shown or hidden from their type row
+- The map tab shows the client's own instance map (experimental; levels can be switched with the arrows)
 
 ## Included content
 
@@ -35,14 +43,14 @@ Installing straight from the repository: copy its contents into `Addons\Catalog`
 |---|---|
 | Adventures | Riot in the Void, Hycrest Insurrection, War of the Wilds, Siege of Tempest Refuge, Crimelords of Whitevale, Malgrave Trail, Bay of Betrayal |
 | Dungeons | Stormtalon's Lair, Ruins of Kel Voreth, Skullcano Island, Sanctuary of the Swordmaiden, Protogames Academy, Ultimate Protogames |
-| Raids | Genetic Archives, The Datascape, Initialization Core Y-83 |
+| Raids | Genetic Archives, The Datascape, Initialization Core Y-83, Redmoon Terror (bosses only), Coldblood Citadel (name only) |
 
 ### Not included yet
 
 | Type | Content | Reason |
 |---|---|---|
-| Raid | Redmoon Terror | not in the Jabbithole dump (released after game version 7) |
-| Raid | Coldblood Citadel | not in the Jabbithole dump (released after game version 7) |
+| Raid | Redmoon Terror (loot) | the bosses are listed, but the raid is not in the Jabbithole dump (released after game version 7) |
+| Raid | Coldblood Citadel (bosses, loot) | not in the Jabbithole dump (released after game version 7) |
 
 Within the covered instances, some bosses have no drops because Jabbithole never recorded them
 (e.g. Icebox Mk. 2 in Protogames Academy, Mondo's Monstrosity in Ultimate Protogames).

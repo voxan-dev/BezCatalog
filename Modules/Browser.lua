@@ -11,12 +11,45 @@ Browser.ItemColor = {
   [Item.CodeEnumItemQuality.Artifact] = ApolloColor.new("ItemQuality_Artifact")
 }
 
+-- Level colours on the tiles: too low, fitting, trivial
+Browser.LevelColor = {
+  ["low"] = ApolloColor.new("ffff5050"),
+  ["ok"] = ApolloColor.new("ff50ff50"),
+  ["trivial"] = ApolloColor.new("ff9a9a9a")
+}
+
+Browser.Categories = {
+  ["AdventureTab"] = "adventure",
+  ["DungeonTab"] = "dungeon",
+  ["RaidTab"] = "raid"
+}
+
+Browser.Tabs = {
+  ["overview"] = { "OverviewTab", "OverviewPanel" },
+  ["loot"] = { "LootTab", "LootPanel" },
+  ["map"] = { "MapTab", "MapPanel" }
+}
+
+Browser.ListEntryHeight = 36
+
+local function GetL()
+  return Apollo.GetPackage("Gemini:Locale-1.0").tPackage:GetLocale("Catalog", true)
+end
+
+local function Localized(names)
+  return names[Catalog:GetLocale()] or names["enUS"] or ""
+end
+
 function Browser:OnInitialize()
   self.Xml = XmlDoc.CreateFromFile("Forms/Browser.xml")
   if self.Xml == nil then
     Apollo.AddAddonErrorText(Catalog, "Could not load the Catalog browser")
     return
   end
+  -- Instance pictures (Images/*.tga); referenced as "CatalogImages:<name>"
+  Apollo.LoadSprites("CatalogImages.xml", "CatalogImages")
+  self.Search = ""
+  self.MapIndex = 1
   self.Xml:RegisterCallback("OnDocumentReady", self)
 end
 
@@ -26,10 +59,12 @@ end
 
 function Browser:OnDocumentReady()
   self.Window = Apollo.LoadForm(self.Xml, "CatalogBrowser", nil, self)
-  self.Window:FindChild("AdventureButton"):SetData("adventure")
-  self.Window:FindChild("DungeonButton"):SetData("dungeon")
-  self.Window:FindChild("RaidButton"):SetData("raid")
-  self:OnCategoryCheck(self, self.Window:FindChild("AdventureButton"))
+  for name, category in pairs(self.Categories) do
+    self.Window:FindChild(name):SetData(category)
+  end
+  for name, tab in pairs(self.Tabs) do
+    self.Window:FindChild(tab[1]):SetData(name)
+  end
 end
 
 function Browser:Open()
@@ -46,13 +81,17 @@ function Browser:Open()
     local _, _, right, bottom = form:GetAnchorOffsets()
     form:Destroy()
     self.Window:SetAnchorOffsets(left, top, left + right, top + bottom)
-    -- Scale option removed (buttons were not clickable at large scales)
     self.Window:SetScale(1.0)
     if Catalog.Options.Account.Locked then
       self.Window:RemoveStyle("Moveable")
     end
     self.Window:FindChild("ShowHiddenButton"):SetCheck(Catalog.Options.Character.ShowHidden)
     self:Localize()
+    if self.Entry ~= nil then
+      self:ShowInstance(self.Entry, self.Tab)
+    else
+      self:ShowHome()
+    end
     self.Window:Show(true)
   end
 end
@@ -79,70 +118,286 @@ end
 
 function Browser:Localize()
   local GeminiLocale = Apollo.GetPackage("Gemini:Locale-1.0").tPackage
-  local L = GeminiLocale:GetLocale("Catalog", true)
-  GeminiLocale:TranslateWindow(L, self.Window)
-  self:BuildSubcategoryList()
-  self:BuildBossList(self.Window:FindChild("SubcategoryButton"):GetData())
+  GeminiLocale:TranslateWindow(GetL(), self.Window)
 end
 
-function Browser:BuildSubcategoryList()
-  local Database = Catalog:GetModule("Database")
-  local Utility = Catalog:GetModule("Utility")
-  local locale = Catalog:GetLocale()
-  local list = self.Window:FindChild("SubcategoryList")
-  list:DestroyChildren()
-  local entries = {}
-  for key, entry in pairs(Database.tEntries) do
-    if entry.type == self.Window:FindChild("CategoryButton"):GetData() then
-      local tbl = Utility:TableCopyRecursive(entry)
-      tbl.name = entry.name[locale] or entry.name["enUS"]
-      tbl.level = Database.tLevels[key] or 50
-      table.insert(entries, tbl)
+-- ---------------------------------------------------------------- helpers
+
+function Browser:GetCategory()
+  local category = Catalog.Options.Account.Category
+  if category ~= "adventure" and category ~= "dungeon" and category ~= "raid" then
+    category = "dungeon"
+  end
+  return category
+end
+
+function Browser:GetCategoryName(category)
+  for name, value in pairs(self.Categories) do
+    if value == category then
+      return self.Window:FindChild(name):GetText()
     end
   end
-  -- Sort by level range, then by name
+  return ""
+end
+
+function Browser:GetInfo(key)
+  local Database = Catalog:GetModule("Database")
+  return Database.tInfo[key] or { level = 50, range = "50", maps = {} }
+end
+
+function Browser:Matches(text)
+  if self.Search == nil or self.Search == "" then
+    return true
+  end
+  return string.find(string.lower(text or ""), self.Search, 1, true) ~= nil
+end
+
+-- Entries of a category, sorted by level or name
+function Browser:GetEntries(category, bFiltered)
+  local Database = Catalog:GetModule("Database")
+  local entries = {}
+  for key, entry in pairs(Database.tEntries) do
+    local name = Localized(entry.name)
+    if entry.type == category and (not bFiltered or self:Matches(name)) then
+      table.insert(entries, { key = key, name = name, entry = entry, info = self:GetInfo(key) })
+    end
+  end
+  local bByName = Catalog.Options.Account.Sort == "name"
   table.sort(entries, function(a, b)
-    if a.level ~= b.level then
-      return a.level < b.level
+    if not bByName and a.info.level ~= b.info.level then
+      return a.info.level < b.info.level
     end
     return a.name < b.name
   end)
-  for _, entry in ipairs(entries) do
-    local form = Apollo.LoadForm(self.Xml, "Subcategory", list, self)
-    form:SetText(entry.name.." ("..entry.level..")")
-    form:SetData(entry)
-  end
-  list:ArrangeChildrenVert()
-  self:SizeToFit(list, 3)
-  self:OnSubcategoryCheck(self, list:GetChildren()[1])
+  return entries
 end
 
-function Browser:BuildBossList(subcategory)
-  local locale = Catalog:GetLocale()
+function Browser:GetPlayerLevel()
+  local unit = GameLib.GetPlayerUnit()
+  if unit ~= nil then
+    return unit:GetLevel() or 50
+  end
+  return 50
+end
+
+function Browser:GetLevelColor(info)
+  local level = self:GetPlayerLevel()
+  local minimum = tonumber(string.match(info.range or "", "%d+")) or info.level
+  if level < minimum then
+    return self.LevelColor["low"]
+  elseif info.level < 50 and level >= info.level + 10 then
+    return self.LevelColor["trivial"]
+  end
+  return self.LevelColor["ok"]
+end
+
+function Browser:SetImage(window, info)
+  if info.image ~= nil then
+    window:SetSprite("CatalogImages:"..info.image)
+    return true
+  end
+  window:SetSprite("")
+  return false
+end
+
+-- Fills a dropdown list with { text, data } entries and sizes it
+function Browser:FillList(list, entries)
+  local items = list:FindChild("Items")
+  items:DestroyChildren()
+  for _, e in ipairs(entries) do
+    local form = Apollo.LoadForm(self.Xml, "ListEntry", items, self)
+    form:SetText(e.text)
+    form:SetData(e.data)
+  end
+  items:ArrangeChildrenVert()
+  local left, top, right = list:GetAnchorOffsets()
+  local height = math.min(#entries, 9) * self.ListEntryHeight + 14
+  list:SetAnchorOffsets(left, top, right, top + height)
+end
+
+function Browser:OnListEntry(handler, control)
+  local data = control:GetData()
+  if data == nil then
+    return
+  end
+  if data.list == "crumb" then
+    self.Window:FindChild("CrumbList"):Show(false)
+    self.Window:FindChild("CrumbButton"):SetCheck(false)
+    self:ShowInstance(data.key)
+  elseif data.list == "type" then
+    self.Window:FindChild("TypeList"):Show(false)
+    self.Window:FindChild("TypeButton"):SetCheck(false)
+    self.TypeFilter = data.value
+    self:BuildItemList(self.Boss)
+  end
+end
+
+-- ---------------------------------------------------------------- home page
+
+function Browser:ShowHome()
+  local L = GetL()
+  local category = self:GetCategory()
+  self.Entry = nil
+  self.Boss = nil
+  for name, value in pairs(self.Categories) do
+    self.Window:FindChild(name):SetCheck(value == category)
+  end
+  self.Window:FindChild("CrumbButton"):Show(false)
+  self.Window:FindChild("CrumbList"):Show(false)
+  self.Window:FindChild("InstancePage"):Show(false)
+  self.Window:FindChild("HomePage"):Show(true)
+  self.Window:FindChild("HomeTitle"):SetText(self:GetCategoryName(category))
+  local sort = Catalog.Options.Account.Sort == "name" and L["sortName"] or L["sortLevel"]
+  self.Window:FindChild("SortButton"):SetText(L["sort"]..": "..sort)
+  self:BuildTiles()
+end
+
+function Browser:BuildTiles()
+  local L = GetL()
+  local grid = self.Window:FindChild("TileGrid")
+  grid:DestroyChildren()
+  local entries = self:GetEntries(self:GetCategory(), true)
+  for _, e in ipairs(entries) do
+    local tile = Apollo.LoadForm(self.Xml, "Tile", grid, self)
+    tile:FindChild("TileButton"):SetData(e.key)
+    self:SetImage(tile:FindChild("TileImage"), e.info)
+    tile:FindChild("TileName"):SetText(e.name)
+    tile:FindChild("TileLevel"):SetText(L["level"].." "..e.info.range)
+    tile:FindChild("TileLevel"):SetTextColor(self:GetLevelColor(e.info))
+  end
+  grid:ArrangeChildrenTiles(0)
+  grid:SetVScrollPos(0)
+  self.Window:FindChild("NoResultText"):SetText(L["noResults"])
+  self.Window:FindChild("NoResultText"):Show(#entries == 0)
+end
+
+function Browser:OnHome()
+  self:ShowHome()
+end
+
+function Browser:OnCategorySelect(handler, control)
+  Catalog.Options.Account.Category = control:GetData()
+  self:ShowHome()
+end
+
+function Browser:OnSortToggle()
+  if Catalog.Options.Account.Sort == "name" then
+    Catalog.Options.Account.Sort = "level"
+  else
+    Catalog.Options.Account.Sort = "name"
+  end
+  self:ShowHome()
+end
+
+function Browser:OnTileSelect(handler, control)
+  self:ShowInstance(control:GetData())
+end
+
+-- ---------------------------------------------------------------- instance page
+
+function Browser:ShowInstance(key, tab)
+  local Database = Catalog:GetModule("Database")
+  local entry = Database.tEntries[key]
+  if entry == nil then
+    self:ShowHome()
+    return
+  end
+  if self.Entry ~= key then
+    self.Boss = nil
+    self.TypeFilter = nil
+    self.MapIndex = 1
+  end
+  self.Entry = key
+  Catalog.Options.Account.Category = entry.type
+  for name, value in pairs(self.Categories) do
+    self.Window:FindChild(name):SetCheck(value == entry.type)
+  end
+  self.Window:FindChild("HomePage"):Show(false)
+  self.Window:FindChild("InstancePage"):Show(true)
+  local crumb = self.Window:FindChild("CrumbButton")
+  crumb:SetText(Localized(entry.name))
+  crumb:SetCheck(false)
+  crumb:Show(true)
+  self:BuildBossList(entry)
+  self:UpdateOverview(key, entry)
+  self:SelectTab(tab or "overview")
+end
+
+function Browser:BuildBossList(entry)
   local list = self.Window:FindChild("BossList")
   list:DestroyChildren()
-  if subcategory == nil then
-    return
-  end
-  for _, boss in ipairs(subcategory.bosses) do
+  for index, boss in ipairs(entry.bosses) do
     local form = Apollo.LoadForm(self.Xml, "Boss", list, self)
     form:SetData(boss)
-    form:FindChild("BossText"):SetText(boss.name[locale])
+    form:FindChild("BossNumber"):SetText(tostring(index))
+    form:FindChild("BossText"):SetText(Localized(boss.name))
+    form:FindChild("BossButton"):SetCheck(boss == self.Boss)
   end
   list:ArrangeChildrenVert()
-  local wndButton = list:GetChildren()[1]:FindChild("BossButton")
-  wndButton:SetCheck(true)
-  self:OnBossSelect(self, wndButton)
 end
 
-function Browser:BuildItemList(boss)
-  local L = Apollo.GetPackage("Gemini:Locale-1.0").tPackage:GetLocale("Catalog", true)
-  local list = self.Window:FindChild("ItemList")
-  list:DestroyChildren()
-  if boss == nil then
-    return
+function Browser:UpdateOverview(key, entry)
+  local L = GetL()
+  local info = self:GetInfo(key)
+  local bImage = self:SetImage(self.Window:FindChild("InstanceImage"), info)
+  self.Window:FindChild("ImageTitle"):SetText(bImage and "" or Localized(entry.name))
+  self.Window:FindChild("InstanceName"):SetText(Localized(entry.name))
+  local text = self:GetCategoryName(entry.type).."  ·  "..L["level"].." "..info.range.."  ·  "..#entry.bosses.." "..L["bosses"]
+  self.Window:FindChild("InstanceInfo"):SetText(text)
+  self.Window:FindChild("InstanceHint"):SetText(#entry.bosses > 0 and L["pickBoss"] or L["noData"])
+end
+
+function Browser:SelectTab(tab)
+  if self.Tabs[tab] == nil then
+    tab = "overview"
   end
-  list:SetData(boss)
+  self.Tab = tab
+  for name, t in pairs(self.Tabs) do
+    self.Window:FindChild(t[1]):SetCheck(name == tab)
+    self.Window:FindChild(t[2]):Show(name == tab)
+  end
+  self.Window:FindChild("TypeList"):Show(false)
+  if tab == "loot" then
+    if self.Boss == nil then
+      local first = self.Window:FindChild("BossList"):GetChildren()[1]
+      if first ~= nil then
+        first:FindChild("BossButton"):SetCheck(true)
+        self.Boss = first:GetData()
+      end
+    end
+    self:BuildItemList(self.Boss)
+  elseif tab == "map" then
+    self:UpdateMap()
+  end
+end
+
+function Browser:OnTabSelect(handler, control)
+  self:SelectTab(control:GetData())
+end
+
+function Browser:OnBossSelect(handler, control)
+  self.Boss = control:GetParent():GetData()
+  self.TypeFilter = nil
+  self:SelectTab("loot")
+end
+
+function Browser:OnCrumbOpen()
+  local entries = {}
+  for _, e in ipairs(self:GetEntries(self:GetCategory(), false)) do
+    table.insert(entries, { text = e.name, data = { list = "crumb", key = e.key } })
+  end
+  self:FillList(self.Window:FindChild("CrumbList"), entries)
+  self.Window:FindChild("CrumbList"):Show(true)
+end
+
+function Browser:OnCrumbClose()
+  self.Window:FindChild("CrumbList"):Show(false)
+end
+
+-- ---------------------------------------------------------------- loot
+
+-- Items of a boss for the current mode (normal/veteran), best quality first
+function Browser:GetBossItems(boss)
   local veteran = self.Window:FindChild("ModeButton"):IsChecked()
   local items = {}
   for i = Item.CodeEnumItemQuality.Legendary, Item.CodeEnumItemQuality.Good, -1 do
@@ -154,15 +409,63 @@ function Browser:BuildItemList(boss)
         elseif boss.veteran and not veteran and item:GetRequiredLevel() >= 50 then
           -- Ignore it. Not a normal drop.
         else
-          if items[item:GetItemType()] == nil then
-            items[item:GetItemType()] = {}
-          end
-          table.insert(items[item:GetItemType()], item)
+          table.insert(items, item)
         end
       end
     end
   end
-  for type, tbl in pairs(items) do
+  return items
+end
+
+function Browser:BuildItemList(boss)
+  local L = GetL()
+  local list = self.Window:FindChild("ItemList")
+  list:DestroyChildren()
+  list:SetData(boss)
+  self.Window:FindChild("TypeList"):Show(false)
+  self.Window:FindChild("TypeButton"):SetCheck(false)
+  if boss == nil then
+    self.Window:FindChild("LootTitle"):SetText("")
+    self.Window:FindChild("NoLootText"):SetText(L["noLoot"])
+    self.Window:FindChild("NoLootText"):Show(true)
+    return
+  end
+  self.Window:FindChild("LootTitle"):SetText(Localized(boss.name))
+  self.Window:FindChild("ModeText"):Show(boss.veteran == true)
+  self.Window:FindChild("ModeButton"):Show(boss.veteran == true)
+  local all = self:GetBossItems(boss)
+  -- Type filter: only types this boss drops
+  self.TypeNames = {}
+  local bFilterValid = false
+  for _, item in ipairs(all) do
+    self.TypeNames[item:GetItemType()] = item:GetItemTypeName()
+    if item:GetItemType() == self.TypeFilter then
+      bFilterValid = true
+    end
+  end
+  if not bFilterValid then
+    self.TypeFilter = nil
+  end
+  self.Window:FindChild("TypeButton"):SetText(self.TypeFilter and self.TypeNames[self.TypeFilter] or L["allTypes"])
+  self.Window:FindChild("TypeButton"):Show(#all > 0)
+  local items = {}
+  local order = {}
+  local count = 0
+  for _, item in ipairs(all) do
+    local type = item:GetItemType()
+    if (self.TypeFilter == nil or type == self.TypeFilter) and self:Matches(item:GetName()) then
+      if items[type] == nil then
+        items[type] = {}
+        table.insert(order, type)
+      end
+      table.insert(items[type], item)
+      count = count + 1
+    end
+  end
+  self.Window:FindChild("NoLootText"):SetText(#boss.drops == 0 and L["noLoot"] or L["noResults"])
+  self.Window:FindChild("NoLootText"):Show(count == 0)
+  for _, type in ipairs(order) do
+    local tbl = items[type]
     local formType = Apollo.LoadForm(self.Xml, "ItemType", list, self)
     formType:SetData({})
     local rows = math.ceil(#tbl / 2)
@@ -181,8 +484,8 @@ function Browser:BuildItemList(boss)
           form:FindChild("Item"..i):FindChild("ItemText"):SetText(item:GetName())
           form:FindChild("Item"..i):FindChild("ItemText"):SetTextColor(self.ItemColor[item:GetItemQuality()])
           local found = false
-          for _, i in pairs(Catalog.Options.Character.Wishlist) do
-            if i["Id"] == item:GetItemId() then
+          for _, w in pairs(Catalog.Options.Character.Wishlist) do
+            if w["Id"] == item:GetItemId() then
               found = true
             end
           end
@@ -210,31 +513,26 @@ function Browser:BuildItemList(boss)
     end
   end
   list:ArrangeChildrenVert()
+  list:SetVScrollPos(0)
 end
 
-function Browser:SizeToFit(list, offset)
-  offset = offset or 0
-  if #list:GetChildren() > 0 then
-    local height = 0
-    for _, child in pairs(list:GetChildren()) do
-      local _, top, _, bottom = child:GetAnchorOffsets()
-      height = height + (bottom - top)
-    end
-    local left, top, right = list:GetAnchorOffsets()
-    list:SetAnchorOffsets(left, top, right, top + height + offset)
+function Browser:OnTypeListOpen()
+  local L = GetL()
+  local entries = { { text = L["allTypes"], data = { list = "type", value = nil } } }
+  local types = {}
+  for type, name in pairs(self.TypeNames or {}) do
+    table.insert(types, { type = type, name = name })
   end
+  table.sort(types, function(a, b) return a.name < b.name end)
+  for _, t in ipairs(types) do
+    table.insert(entries, { text = t.name, data = { list = "type", value = t.type } })
+  end
+  self:FillList(self.Window:FindChild("TypeList"), entries)
+  self.Window:FindChild("TypeList"):Show(true)
 end
 
-function Browser:Expand(list, sublist)
-  local left, top, right, bottom = list:GetAnchorOffsets()
-  local _, _, _, height = sublist:GetAnchorOffsets()
-  list:SetAnchorOffsets(left, top, right, bottom + height)
-end
-
-function Browser:Collapse(list, sublist)
-  local left, top, right, bottom = list:GetAnchorOffsets()
-  local _, _, _, height = sublist:GetAnchorOffsets()
-  list:SetAnchorOffsets(left, top, right, bottom - height)
+function Browser:OnTypeListClose()
+  self.Window:FindChild("TypeList"):Show(false)
 end
 
 function Browser:OnToggleItemType(handler, control)
@@ -252,6 +550,91 @@ function Browser:OnToggleItemType(handler, control)
     control:GetParent():FindChild("StatusIcon"):SetSprite("ClientSprites:LootCloseBox_Holo")
   end
 end
+
+function Browser:OnModeChange(handler, control)
+  self:BuildItemList(self.Boss)
+end
+
+function Browser:OnToggleHidden(handler, control)
+  Catalog.Options.Character.ShowHidden = control:IsChecked()
+  self:BuildItemList(self.Boss)
+end
+
+-- ---------------------------------------------------------------- map
+
+-- The client's own zone map of the instance (MapZone ids in Database/Info.lua)
+function Browser:UpdateMap()
+  local L = GetL()
+  local info = self:GetInfo(self.Entry)
+  local maps = info.maps or {}
+  local zoneMap = self.Window:FindChild("ZoneMap")
+  local bShown = false
+  local name = ""
+  if #maps > 0 then
+    if self.MapIndex > #maps then
+      self.MapIndex = 1
+    end
+    local id = maps[self.MapIndex]
+    bShown = pcall(function()
+      zoneMap:SetZone(id)
+      zoneMap:SetDisplayMode(ZoneMapWindow.CodeEnumDisplayMode.Scaled)
+    end)
+    local ok, zone = pcall(function() return zoneMap:GetZoneInfo(id) end)
+    if ok and type(zone) == "table" then
+      name = zone.strName or zone.name or ""
+    end
+  end
+  zoneMap:Show(bShown)
+  self.Window:FindChild("NoMapText"):SetText(L["noMap"])
+  self.Window:FindChild("NoMapText"):Show(not bShown)
+  local bMulti = bShown and #maps > 1
+  self.Window:FindChild("MapPrev"):Show(bMulti)
+  self.Window:FindChild("MapNext"):Show(bMulti)
+  if bMulti then
+    name = self.MapIndex.."/"..#maps..(name ~= "" and ("  "..name) or "")
+  end
+  self.Window:FindChild("MapLevelText"):SetText(bShown and name or "")
+end
+
+function Browser:OnMapPrev()
+  local maps = self:GetInfo(self.Entry).maps or {}
+  self.MapIndex = self.MapIndex - 1
+  if self.MapIndex < 1 then
+    self.MapIndex = #maps
+  end
+  self:UpdateMap()
+end
+
+function Browser:OnMapNext()
+  self.MapIndex = self.MapIndex + 1
+  self:UpdateMap()
+end
+
+-- ---------------------------------------------------------------- search
+
+function Browser:OnSearchChanged(handler, control)
+  self.Search = string.lower(control:GetText() or "")
+  self.Window:FindChild("SearchClearButton"):Show(self.Search ~= "")
+  self:RefreshSearch()
+end
+
+function Browser:OnSearchClear()
+  self.Window:FindChild("SearchEditBox"):SetText("")
+  self.Search = ""
+  self.Window:FindChild("SearchClearButton"):Show(false)
+  self:RefreshSearch()
+end
+
+-- On the home page the search filters instances, inside an instance it filters the loot
+function Browser:RefreshSearch()
+  if self.Entry == nil then
+    self:BuildTiles()
+  elseif self.Tab == "loot" then
+    self:BuildItemList(self.Boss)
+  end
+end
+
+-- ---------------------------------------------------------------- wishlist, items, window
 
 function Browser:OnWishlistCheck(handler, control)
   local Wishlist = Catalog:GetModule("Wishlist")
@@ -289,55 +672,6 @@ function Browser:OnWishlistRemove(handler, control)
   end
 end
 
-function Browser:OnCategoryListOpen(handler, control)
-  self.Window:FindChild("CategoryList"):Show(true)
-end
-
-function Browser:OnCategoryListClose(handler, control)
-  self.Window:FindChild("CategoryList"):Show(false)
-end
-
-function Browser:OnCategoryCheck(handler, control)
-  self.Window:FindChild("CategoryButton"):SetText(control:GetText())
-  self.Window:FindChild("CategoryButton"):SetData(control:GetData())
-  self.Window:FindChild("CategoryButton"):SetCheck(false)
-  self.Window:FindChild("SubcategoryButton"):SetText("")
-  self.Window:FindChild("SubcategoryButton"):SetData(nil)
-  self.Window:FindChild("CategoryList"):Show(false)
-  self.Window:FindChild("ModeText"):Show(false)
-  self.Window:FindChild("ModeButton"):Show(false)
-  self:BuildSubcategoryList()
-end
-
-function Browser:OnSubcategoryListOpen(handler, control)
-  self.Window:FindChild("SubcategoryList"):Show(true)
-end
-
-function Browser:OnSubcategoryListClose(handler, control)
-  self.Window:FindChild("SubcategoryList"):Show(false)
-end
-
-function Browser:OnSubcategoryCheck(handler, control)
-  self.Window:FindChild("SubcategoryButton"):SetText(control:GetText())
-  self.Window:FindChild("SubcategoryButton"):SetData(control:GetData())
-  self.Window:FindChild("SubcategoryButton"):SetCheck(false)
-  self.Window:FindChild("SubcategoryList"):Show(false)
-  self.Window:FindChild("ModeText"):Show(false)
-  self.Window:FindChild("ModeButton"):Show(false)
-  self:BuildBossList(control:GetData())
-end
-
-function Browser:OnModeChange(handler, control)
-  self:BuildItemList(self.Window:FindChild("ItemList"):GetData())
-end
-
-function Browser:OnBossSelect(handler, control)
-  local boss = control:GetParent():GetData()
-  self:BuildItemList(boss)
-  self.Window:FindChild("ModeText"):Show(boss.veteran)
-  self.Window:FindChild("ModeButton"):Show(boss.veteran)
-end
-
 function Browser:OnMouseButtonDown(handler, control, button)
   if button ~= GameLib.CodeEnumInputMouse.Right then
     return
@@ -352,11 +686,6 @@ function Browser:OnMouseButtonDown(handler, control, button)
   elseif Apollo.IsShiftKeyDown() then
     Event_FireGenericEvent("ItemLink", item)
   end
-end
-
-function Browser:OnToggleHidden(handler, control)
-  self:BuildItemList(self.Window:FindChild("ItemList"):GetData())
-  Catalog.Options.Character.ShowHidden = control:IsChecked()
 end
 
 function Browser:OnToggleSettings(handler, control)

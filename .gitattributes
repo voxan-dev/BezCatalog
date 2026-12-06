@@ -3,3 +3,4 @@
 *.xml text eol=crlf
 *.txt text eol=crlf
 *.py text eol=lf
+*.tga binary
