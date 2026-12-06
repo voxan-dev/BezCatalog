@@ -42,11 +42,11 @@
   <Script Name="Database/Dungeons/SanctuaryOfTheSwordmaiden.lua"/>
   <Script Name="Database/Dungeons/ProtogamesAcademy.lua"/>
   <Script Name="Database/Dungeons/UltimateProtogames.lua"/>
+  <Script Name="Database/Dungeons/ColdbloodCitadel.lua"/>
 
   <!-- Raids -->
   <Script Name="Database/Raids/GeneticArchives.lua"/>
   <Script Name="Database/Raids/TheDatascape.lua"/>
   <Script Name="Database/Raids/InitializationCoreY83.lua"/>
   <Script Name="Database/Raids/RedmoonTerror.lua"/>
-  <Script Name="Database/Raids/ColdbloodCitadel.lua"/>
 </Addon>

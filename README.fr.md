@@ -42,15 +42,15 @@ le butin peut aussi être filtré par type d'objet.
 | Type | Contenu |
 |---|---|
 | Aventures | Riot in the Void, Hycrest Insurrection, War of the Wilds, Siege of Tempest Refuge, Crimelords of Whitevale, Malgrave Trail, Bay of Betrayal |
-| Donjons | Stormtalon's Lair, Ruins of Kel Voreth, Skullcano Island, Sanctuary of the Swordmaiden, Protogames Academy, Ultimate Protogames |
-| Raids | Genetic Archives, The Datascape, Initialization Core Y-83, Redmoon Terror (boss uniquement), Coldblood Citadel (nom uniquement) |
+| Donjons | Stormtalon's Lair, Ruins of Kel Voreth, Skullcano Island, Sanctuary of the Swordmaiden, Protogames Academy, Ultimate Protogames, Coldblood Citadel (nom uniquement) |
+| Raids | Genetic Archives, The Datascape, Initialization Core Y-83, Redmoon Terror (boss uniquement) |
 
 ### Pas encore inclus
 
 | Type | Contenu | Raison |
 |---|---|---|
 | Raid | Redmoon Terror (butin) | les boss sont listés, mais le raid est absent du dump Jabbithole (sorti après la version 7 du jeu) |
-| Raid | Coldblood Citadel (boss, butin) | absent du dump Jabbithole (sorti après la version 7 du jeu) |
+| Donjon | Coldblood Citadel (boss, butin) | absent du dump Jabbithole (sorti après la version 7 du jeu) |
 
 Dans les instances couvertes, certains boss n'ont aucun butin car Jabbithole ne l'a jamais enregistré
 (par ex. Icebox Mk. 2 dans Protogames Academy, Mondo's Monstrosity dans Ultimate Protogames).

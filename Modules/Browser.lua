@@ -167,6 +167,9 @@ function Browser:GetEntries(category, bFiltered)
     if not bByName and a.info.level ~= b.info.level then
       return a.info.level < b.info.level
     end
+    if not bByName and (a.info.order or 99) ~= (b.info.order or 99) then
+      return (a.info.order or 99) < (b.info.order or 99)
+    end
     return a.name < b.name
   end)
   return entries

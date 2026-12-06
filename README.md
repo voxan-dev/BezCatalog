@@ -42,15 +42,15 @@ the loot can also be filtered by item type.
 | Type | Content |
 |---|---|
 | Adventures | Riot in the Void, Hycrest Insurrection, War of the Wilds, Siege of Tempest Refuge, Crimelords of Whitevale, Malgrave Trail, Bay of Betrayal |
-| Dungeons | Stormtalon's Lair, Ruins of Kel Voreth, Skullcano Island, Sanctuary of the Swordmaiden, Protogames Academy, Ultimate Protogames |
-| Raids | Genetic Archives, The Datascape, Initialization Core Y-83, Redmoon Terror (bosses only), Coldblood Citadel (name only) |
+| Dungeons | Stormtalon's Lair, Ruins of Kel Voreth, Skullcano Island, Sanctuary of the Swordmaiden, Protogames Academy, Ultimate Protogames, Coldblood Citadel (name only) |
+| Raids | Genetic Archives, The Datascape, Initialization Core Y-83, Redmoon Terror (bosses only) |
 
 ### Not included yet
 
 | Type | Content | Reason |
 |---|---|---|
 | Raid | Redmoon Terror (loot) | the bosses are listed, but the raid is not in the Jabbithole dump (released after game version 7) |
-| Raid | Coldblood Citadel (bosses, loot) | not in the Jabbithole dump (released after game version 7) |
+| Dungeon | Coldblood Citadel (bosses, loot) | not in the Jabbithole dump (released after game version 7) |
 
 Within the covered instances, some bosses have no drops because Jabbithole never recorded them
 (e.g. Icebox Mk. 2 in Protogames Academy, Mondo's Monstrosity in Ultimate Protogames).

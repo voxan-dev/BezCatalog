@@ -1,7 +1,7 @@
 local Catalog = Apollo.GetPackage("Gemini:Addon-1.1").tPackage:GetAddon("Catalog")
 local Database = Catalog:GetModule("Database")
 
--- [Raid] Coldblood Citadel
+-- [Dungeon] Coldblood Citadel
 -- Released after the Jabbithole dump and not in the Bezgelor instance data yet:
 -- listed for the journal, bosses and loot still missing.
 Database.tEntries["ColdbloodCitadel"] = {
@@ -10,6 +10,6 @@ Database.tEntries["ColdbloodCitadel"] = {
     ["frFR"] = "Coldblood Citadel",
     ["enUS"] = "Coldblood Citadel",
   },
-  ["type"] = "raid",
+  ["type"] = "dungeon",
   ["bosses"] = {},
 }
