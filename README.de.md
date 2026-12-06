@@ -42,15 +42,14 @@ die Beute lässt sich zusätzlich nach Gegenstandsart filtern.
 | Typ | Inhalte |
 |---|---|
 | Adventures | Riot in the Void, Hycrest Insurrection, War of the Wilds, Siege of Tempest Refuge, Crimelords of Whitevale, Malgrave Trail, Bay of Betrayal |
-| Dungeons | Stormtalon's Lair, Ruins of Kel Voreth, Skullcano Island, Sanctuary of the Swordmaiden, Protogames Academy, Ultimate Protogames, Coldblood Citadel (nur Name) |
-| Raids | Genetic Archives, The Datascape, Initialization Core Y-83, Redmoon Terror (nur Bosse) |
+| Dungeons | Stormtalon's Lair, Ruins of Kel Voreth, Skullcano Island, Sanctuary of the Swordmaiden, Protogames Academy, Ultimate Protogames, Coldblood Citadel (nur Prime-Beute, keine Bosse) |
+| Raids | Genetic Archives, The Datascape, Initialization Core Y-83, Redmoon Terror |
 
 ### Noch nicht enthalten
 
 | Typ | Inhalt | Grund |
 |---|---|---|
-| Raid | Redmoon Terror (Beute) | Bosse sind aufgeführt, der Raid ist aber nicht im Jabbithole-Dump (erst nach Spielversion 7 erschienen) |
-| Dungeon | Coldblood Citadel (Bosse, Beute) | nicht im Jabbithole-Dump (erst nach Spielversion 7 erschienen) |
+| Dungeon | Coldblood Citadel (Bosse) | nicht im Jabbithole-Dump (erst nach Spielversion 7 erschienen) |
 
 Bei den erfassten Instanzen fehlen außerdem Drops für einige Bosse, die Jabbithole nie aufgezeichnet hat
 (z. B. Icebox Mk. 2 in der Protogames Academy, Mondo's Monstrosity in Ultimate Protogames).
@@ -68,6 +67,10 @@ einem Jabbithole-Datendump erzeugt (Spielversion bis 7). Einschränkungen:
 - Y-83: Loot ist nur raidweit erfasst und deshalb nach Itemlevel (106/116/120) gruppiert.
 - Bay of Betrayal: Die zufälligen Leutnants sind in einem Eintrag zusammengefasst; für Calidor Antevian ist keine Ausrüstung erfasst.
 - Datascape: nur Items ab Qualität „Exzellent“; die Elementar-Paare sind als „Elemental Guardians“ zusammengefasst.
+- Redmoon Terror, die neueren Genetic-Archives-Items und die Prime-Beute der Dungeons stammen aus zwei Community-BiS-Listen
+  („Primal Matrix BiS Lists TFP“, „Prime GA BiS Lists“, 2016/17). Die Item-IDs wurden per Name in der Item2-Tabelle des
+  Clients nachgeschlagen. Für die Prime-Beute nennen die Listen nur die Instanz, daher gibt es je Dungeon einen Eintrag
+  „Prime-Beute (Boss unbekannt)“. BiS-Listen enthalten nur die besten Items, keine vollständigen Beutetabellen.
 
 ## Datenbank neu erzeugen
 

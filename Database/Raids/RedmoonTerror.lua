@@ -2,12 +2,9 @@ local Catalog = Apollo.GetPackage("Gemini:Addon-1.1").tPackage:GetAddon("Catalog
 local Database = Catalog:GetModule("Database")
 
 -- [Raid] Redmoon Terror
--- Bosses from the Bezgelor instance data (redmoon-terror.json). The Jabbithole dump ends
--- before this raid, so there is no loot data yet.
-local function boss(name)
-  return { ["name"] = { ["enUS"] = name }, ["drops"] = {} }
-end
-
+-- Bosses from the Bezgelor instance data (redmoon-terror.json). The Jabbithole dump ends before this
+-- raid; the loot comes from the community BiS list "Primal Matrix BiS Lists TFP" (2016/17), item ids
+-- looked up by name in the client's Item2 table.
 Database.tEntries["RedmoonTerror"] = {
   ["name"] = {
     ["deDE"] = "Redmoon Terror",
@@ -16,12 +13,136 @@ Database.tEntries["RedmoonTerror"] = {
   },
   ["type"] = "raid",
   ["bosses"] = {
-    boss("Swabbie Ski'Li"),
-    boss("Robomination"),
-    boss("Chief Engineer Wilbargh & Head Engineer Orvulgh"),
-    boss("Mordechai Redmoon"),
-    boss("Star-Eater the Voracious"),
-    boss("Starmap"),
-    boss("Laveka the Dark-Hearted"),
+    {
+      ["name"] = { ["enUS"] = "Swabbie Ski'Li" },
+      ["drops"] = {
+        90264,
+        90268,
+        90278,
+        90283,
+        90406,
+        90410,
+        90419,
+        90426,
+        90433,
+        90438,
+        90441,
+        91165,
+      },
+    },
+    {
+      ["name"] = { ["enUS"] = "Robomination" },
+      ["drops"] = {
+        90262,
+        90270,
+        90274,
+        90291,
+        90408,
+        90415,
+        90421,
+        90424,
+        90428,
+        90435,
+        90444,
+      },
+    },
+    {
+      ["name"] = { ["enUS"] = "Chief Engineer Wilbargh & Head Engineer Orvulgh" },
+      ["drops"] = {
+        90267,
+        90277,
+        90285,
+        90287,
+        90409,
+        90414,
+        90420,
+        90422,
+        90431,
+        90436,
+        90445,
+      },
+    },
+    {
+      ["name"] = { ["enUS"] = "Mordechai Redmoon" },
+      ["drops"] = {
+        90272,
+        90281,
+        90286,
+        90289,
+        90404,
+        90413,
+        90417,
+        90427,
+        90432,
+        90439,
+        90442,
+        91120,
+      },
+    },
+    {
+      ["name"] = { ["enUS"] = "Star-Eater the Voracious" },
+      ["drops"] = {
+        90286,
+        90405,
+        90412,
+        90418,
+        90425,
+        90429,
+        90437,
+        90440,
+      },
+    },
+    {
+      ["name"] = { ["enUS"] = "Starmap" },
+      ["drops"] = {
+        90288,
+        90290,
+        90407,
+        90411,
+        90416,
+        90423,
+        90430,
+        90434,
+        90443,
+      },
+    },
+    {
+      ["name"] = { ["enUS"] = "Laveka the Dark-Hearted" },
+      ["drops"] = {
+        90184,
+        90191,
+        90198,
+        90205,
+        90212,
+        90219,
+        90226,
+        90233,
+        90240,
+        90247,
+        90254,
+        90261,
+        92073,
+      },
+    },
+    {
+      ["name"] = { ["enUS"] = "Minibosses", ["deDE"] = "Zwischenbosse", ["frFR"] = "Mini-boss" },
+      ["drops"] = {
+        90263,
+        90265,
+        90266,
+        90269,
+        90271,
+        90273,
+        90275,
+        90276,
+        90279,
+        90280,
+        90281,
+        90282,
+        90283,
+        90284,
+        90285,
+      },
+    },
   },
 }

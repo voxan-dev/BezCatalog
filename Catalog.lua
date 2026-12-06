@@ -3,7 +3,7 @@ local Catalog = Apollo.GetPackage("Gemini:Addon-1.1").tPackage:NewAddon("Catalog
 Catalog.Version = {
   ["Major"] = 1,
   ["Minor"] = 3,
-  ["Build"] = 0
+  ["Build"] = 1
 }
 
 Catalog.Defaults = {

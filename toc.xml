@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<Addon Author="Zhevron" APIVersion="16" Name="Catalog" Version="1.3.0" Description="Dungeon and raid loot catalog">
+<Addon Author="Zhevron" APIVersion="16" Name="Catalog" Version="1.3.1" Description="Dungeon and raid loot catalog">
   <!-- Libs -->
   <Script Name="Libs/GeminiAddon/GeminiAddon.lua"/>
   <Script Name="Libs/GeminiLocale/GeminiLocale.lua"/>

@@ -42,15 +42,14 @@ le butin peut aussi être filtré par type d'objet.
 | Type | Contenu |
 |---|---|
 | Aventures | Riot in the Void, Hycrest Insurrection, War of the Wilds, Siege of Tempest Refuge, Crimelords of Whitevale, Malgrave Trail, Bay of Betrayal |
-| Donjons | Stormtalon's Lair, Ruins of Kel Voreth, Skullcano Island, Sanctuary of the Swordmaiden, Protogames Academy, Ultimate Protogames, Coldblood Citadel (nom uniquement) |
-| Raids | Genetic Archives, The Datascape, Initialization Core Y-83, Redmoon Terror (boss uniquement) |
+| Donjons | Stormtalon's Lair, Ruins of Kel Voreth, Skullcano Island, Sanctuary of the Swordmaiden, Protogames Academy, Ultimate Protogames, Coldblood Citadel (butin Prime uniquement, sans boss) |
+| Raids | Genetic Archives, The Datascape, Initialization Core Y-83, Redmoon Terror |
 
 ### Pas encore inclus
 
 | Type | Contenu | Raison |
 |---|---|---|
-| Raid | Redmoon Terror (butin) | les boss sont listés, mais le raid est absent du dump Jabbithole (sorti après la version 7 du jeu) |
-| Donjon | Coldblood Citadel (boss, butin) | absent du dump Jabbithole (sorti après la version 7 du jeu) |
+| Donjon | Coldblood Citadel (boss) | absent du dump Jabbithole (sorti après la version 7 du jeu) |
 
 Dans les instances couvertes, certains boss n'ont aucun butin car Jabbithole ne l'a jamais enregistré
 (par ex. Icebox Mk. 2 dans Protogames Academy, Mondo's Monstrosity dans Ultimate Protogames).
@@ -68,6 +67,10 @@ La base d'origine date de 2014. Bay of Betrayal, Protogames Academy, Ultimate Pr
 - Y-83 : le butin n'a été enregistré que pour le raid entier, il est donc groupé par niveau d'objet (106/116/120).
 - Bay of Betrayal : les lieutenants aléatoires sont regroupés en une entrée ; aucun équipement n'est enregistré pour Calidor Antevian.
 - The Datascape : seulement les objets de qualité Excellente ou plus ; les paires élémentaires sont regroupées sous « Elemental Guardians ».
+- Redmoon Terror, les objets récents des Genetic Archives et le butin Prime des donjons proviennent de deux listes BiS
+  de la communauté (« Primal Matrix BiS Lists TFP », « Prime GA BiS Lists », 2016/17). Les identifiants ont été cherchés
+  par nom dans la table Item2 du client. Pour le butin Prime, les listes ne donnent que l'instance : une entrée par donjon,
+  « Butin Prime (boss inconnu) ». Les listes BiS ne contiennent que les meilleurs objets, pas les tables de butin complètes.
 
 ## Régénérer la base de données
 

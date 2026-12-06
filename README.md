@@ -47,15 +47,14 @@ the loot can also be filtered by item type.
 | Type | Content |
 |---|---|
 | Adventures | Riot in the Void, Hycrest Insurrection, War of the Wilds, Siege of Tempest Refuge, Crimelords of Whitevale, Malgrave Trail, Bay of Betrayal |
-| Dungeons | Stormtalon's Lair, Ruins of Kel Voreth, Skullcano Island, Sanctuary of the Swordmaiden, Protogames Academy, Ultimate Protogames, Coldblood Citadel (name only) |
-| Raids | Genetic Archives, The Datascape, Initialization Core Y-83, Redmoon Terror (bosses only) |
+| Dungeons | Stormtalon's Lair, Ruins of Kel Voreth, Skullcano Island, Sanctuary of the Swordmaiden, Protogames Academy, Ultimate Protogames, Coldblood Citadel (Prime loot only, no bosses) |
+| Raids | Genetic Archives, The Datascape, Initialization Core Y-83, Redmoon Terror |
 
 ### Not included yet
 
 | Type | Content | Reason |
 |---|---|---|
-| Raid | Redmoon Terror (loot) | the bosses are listed, but the raid is not in the Jabbithole dump (released after game version 7) |
-| Dungeon | Coldblood Citadel (bosses, loot) | not in the Jabbithole dump (released after game version 7) |
+| Dungeon | Coldblood Citadel (bosses) | not in the Jabbithole dump (released after game version 7) |
 
 Within the covered instances, some bosses have no drops because Jabbithole never recorded them
 (e.g. Icebox Mk. 2 in Protogames Academy, Mondo's Monstrosity in Ultimate Protogames).
@@ -73,6 +72,10 @@ generated from a Jabbithole data dump (game versions up to 7). Limitations:
 - Y-83: loot was only recorded raid-wide, so it is grouped by item level (106/116/120).
 - Bay of Betrayal: the random lieutenants are combined into one entry; Calidor Antevian has no recorded gear drops.
 - The Datascape: only items of Excellent quality and above; the elemental pairs are combined as "Elemental Guardians".
+- Redmoon Terror, the newer Genetic Archives items and the Prime dungeon loot come from two community BiS lists
+  ("Primal Matrix BiS Lists TFP", "Prime GA BiS Lists", 2016/17). Item ids were looked up by name in the client's
+  Item2 table. The lists name only the instance for Prime dungeon loot, so it is one entry per dungeon,
+  "Prime Loot (boss unknown)". BiS lists only contain the best items, not complete loot tables.
 
 ## Rebuilding the database
 

@@ -1,3 +1,10 @@
+1.3.1 (API 16)
+- Beute aus den Community-BiS-Listen (Primal Matrix TFP, Prime GA): Item-IDs per Name aus der Item2-Tabelle des Clients
+- Redmoon Terror: Beute fuer alle 7 Bosse und die Zwischenbosse
+- Genetic Archives: aktuelle Item-IDs statt der alten Fassungen von 2014, fehlende BiS-Items bei ihren Bossen ergaenzt, neuer Eintrag "Herausforderungs-Beute"
+- Dungeons: Prime-Beute je Instanz als eigener Eintrag "Prime-Beute (Boss unbekannt)", da die Liste nur die Instanz nennt; Coldblood Citadel hat damit erstmals Beute
+- Instanz-Dropdown so hoch wie die Reiter, ueberlappt den Wunschliste-Knopf nicht mehr
+
 1.3.0 (API 16)
 - Neues Layout im Stil eines Instanz-Journals: Startseite mit Kacheln (Bild, Name, Stufe farbig), Reiter Adventures/Dungeons/Raids, Sortierung Stufe/Name
 - Instanzansicht: Bossliste links, Reiter Uebersicht/Beute/Karte, Brotkrumen-Navigation mit Instanzwechsel
