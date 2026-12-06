@@ -246,7 +246,6 @@ function Browser:ShowHome()
   self.Window:FindChild("CrumbList"):Show(false)
   self.Window:FindChild("InstancePage"):Show(false)
   self.Window:FindChild("HomePage"):Show(true)
-  self.Window:FindChild("HomeTitle"):SetText(self:GetCategoryName(category))
   local sort = Catalog.Options.Account.Sort == "name" and L["sortName"] or L["sortLevel"]
   self.Window:FindChild("SortButton"):SetText(L["sort"]..": "..sort)
   self:BuildTiles()
@@ -266,7 +265,6 @@ function Browser:BuildTiles()
     tile:FindChild("TileLevel"):SetTextColor(self:GetLevelColor(e.info))
   end
   grid:ArrangeChildrenTiles(0)
-  grid:SetVScrollPos(0)
   self.Window:FindChild("NoResultText"):SetText(L["noResults"])
   self.Window:FindChild("NoResultText"):Show(#entries == 0)
 end
@@ -679,9 +677,10 @@ function Browser:OnMouseButtonDown(handler, control, button)
   local item = control:GetParent():GetData()
   if Apollo.IsControlKeyDown() then
     if item:GetHousingDecorInfoId() ~= nil and item:GetHousingDecorInfoId() ~= 0 then
-      Event_FireGenericEvent("DecorPreviewOpen", item:GetHousingDecorInfoId())
+      Event_FireGenericEvent("GenericEvent_LoadDecorPreview", item:GetHousingDecorInfoId())
     else
-      Event_FireGenericEvent("ShowItemInDressingRoom", item)
+      -- "ShowItemInDressingRoom" only opens the item context menu; this opens the preview window
+      Event_FireGenericEvent("GenericEvent_LoadItemPreview", item)
     end
   elseif Apollo.IsShiftKeyDown() then
     Event_FireGenericEvent("ItemLink", item)
