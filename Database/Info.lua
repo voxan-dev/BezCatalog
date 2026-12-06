@@ -14,7 +14,7 @@ Database.tInfo = {
   ["SiegeOfTempestRefuge"] = { level = 30, range = "30+", image = "SiegeOfTempestRefuge", maps = { 23 } },
   ["CrimelordsOfWhitevale"] = { level = 40, range = "40+", image = "CrimelordsOfWhitevale", maps = { 35 } },
   ["MalgraveTrail"] = { level = 45, range = "45+", image = "MalgraveTrail", maps = { 24 } },
-  ["BayOfBetrayal"] = { level = 50, range = "50", maps = { 307 } },
+  ["BayOfBetrayal"] = { level = 50, range = "50", image = "BayOfBetrayal", maps = { 307 } },
   ["ProtogamesAcademy"] = { level = 10, range = "10+", image = "ProtogamesAcademy", maps = { 470 } },
   ["StormtalonsLair"] = { level = 20, range = "17 - 20", image = "StormtalonsLair", maps = { 19 } },
   ["RuinsOfKelVoreth"] = { level = 25, range = "22 - 25", image = "RuinsOfKelVoreth", maps = { 21 } },
