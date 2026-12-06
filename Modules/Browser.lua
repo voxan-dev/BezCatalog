@@ -113,7 +113,8 @@ function Browser:BuildBossList(subcategory)
   local locale = Catalog:GetLocale()
   local list = self.Window:FindChild("BossList")
   list:DestroyChildren()
-  if subcategory == nil then
+  if subcategory == nil or #subcategory.bosses == 0 then
+    self:UpdateModel(nil)
     return
   end
   for _, boss in ipairs(subcategory.bosses) do
@@ -326,6 +327,7 @@ end
 function Browser:OnBossSelect(handler, control)
   local boss = control:GetParent():GetData()
   self:BuildItemList(boss)
+  self:UpdateModel(boss)
   self.Window:FindChild("ModeText"):Show(boss.veteran)
   self.Window:FindChild("ModeButton"):Show(boss.veteran)
 end
@@ -344,6 +346,53 @@ function Browser:OnMouseButtonDown(handler, control, button)
   elseif Apollo.IsShiftKeyDown() then
     Event_FireGenericEvent("ItemLink", item)
   end
+end
+
+-- Model viewer: shows the selected boss (rooms, chests and loot groups have no creature)
+function Browser:UpdateModel(boss)
+  local Database = Catalog:GetModule("Database")
+  local L = Apollo.GetPackage("Gemini:Locale-1.0").tPackage:GetLocale("Catalog", true)
+  local panel = self.Window:FindChild("ModelPanel")
+  if panel == nil then
+    return
+  end
+  local model = panel:FindChild("BossModel")
+  local creature = nil
+  if boss ~= nil then
+    creature = boss.creature or Database.tModels[boss.name["enUS"]]
+  end
+  model:ToggleLeftSpin(false)
+  model:ToggleRightSpin(false)
+  if creature ~= nil then
+    model:SetCostumeToCreatureId(creature)
+    model:SetModelSequence(150)
+    model:Show(true)
+    panel:FindChild("BossModelName"):SetText(boss.name[Catalog:GetLocale()] or boss.name["enUS"])
+    panel:FindChild("NoModelText"):Show(false)
+  else
+    model:Show(false)
+    panel:FindChild("BossModelName"):SetText("")
+    panel:FindChild("NoModelText"):SetText(L["noModel"])
+    panel:FindChild("NoModelText"):Show(true)
+  end
+  panel:FindChild("RotateLeft"):Show(creature ~= nil)
+  panel:FindChild("RotateRight"):Show(creature ~= nil)
+end
+
+function Browser:OnRotateLeft()
+  self.Window:FindChild("BossModel"):ToggleRightSpin(true)
+end
+
+function Browser:OnRotateLeftCancel()
+  self.Window:FindChild("BossModel"):ToggleRightSpin(false)
+end
+
+function Browser:OnRotateRight()
+  self.Window:FindChild("BossModel"):ToggleLeftSpin(true)
+end
+
+function Browser:OnRotateRightCancel()
+  self.Window:FindChild("BossModel"):ToggleLeftSpin(false)
 end
 
 function Browser:OnToggleHidden(handler, control)

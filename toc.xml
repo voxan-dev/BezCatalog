@@ -23,6 +23,9 @@
   <Form Name="Forms/Settings.xml"/>
   <Form Name="Forms/Wishlist.xml"/>
 
+  <!-- Boss models -->
+  <Script Name="Database/Models.lua"/>
+
   <!-- Adventures -->
   <Script Name="Database/Adventures/RiotInTheVoid.lua"/>
   <Script Name="Database/Adventures/HycrestInsurrection.lua"/>

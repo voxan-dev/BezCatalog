@@ -28,6 +28,7 @@ Installation directe depuis le dépôt : copiez son contenu dans `Addons\Catalog
 - **Maj + clic droit** : lier l'objet dans le chat
 - **Étoile** : ajouter l'objet à la liste de souhaits ; une alerte s'affiche quand il tombe
 - Les types d'objets peuvent être affichés ou masqués depuis leur ligne de type
+- Le panneau de droite affiche un modèle 3D orientable du boss sélectionné (les salles et coffres n'en ont pas)
 
 ## Contenu inclus
 
@@ -71,6 +72,9 @@ python3 tools/jabbithole_to_catalog.py ext/ .
 La première étape lit le dump SQL ligne par ligne et n'écrit que les tables nécessaires au format TSV.
 La seconde génère les fichiers sous `Database/`. Les instances et l'attribution des boss (ids de créatures Jabbithole)
 se configurent dans `INSTANCES` en haut de `tools/jabbithole_to_catalog.py`. Les nouveaux fichiers doivent être ajoutés à `toc.xml`.
+
+Modèles des boss : `python3 tools/catalog_models.py <bezgelor>/apps/bezgelor_data/priv/data/instances .` écrit
+`Database/Models.lua` (nom du boss → id Creature2 issu des données d'instance de Bezgelor).
 
 ## Licence
 
