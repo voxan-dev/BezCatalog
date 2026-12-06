@@ -28,7 +28,7 @@ Installation directe depuis le dépôt : copiez son contenu dans `Addons\Catalog
 - **Maj + clic droit** : lier l'objet dans le chat
 - **Étoile** : ajouter l'objet à la liste de souhaits ; une alerte s'affiche quand il tombe
 - Les types d'objets peuvent être affichés ou masqués depuis leur ligne de type
-- Le panneau de droite affiche un modèle 3D orientable du boss sélectionné (les salles et coffres n'en ont pas) ; « 3D » le replie, « + » ouvre une grande fenêtre de modèle redimensionnable
+- Le panneau de droite affiche un modèle 3D orientable du boss sélectionné (les salles et coffres n'en ont pas)
 
 ## Contenu inclus
 

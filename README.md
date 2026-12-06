@@ -28,7 +28,7 @@ Installing straight from the repository: copy its contents into `Addons\Catalog`
 - **Shift + right-click**: link the item in chat
 - **Star**: add the item to the wishlist; an alert pops up when it drops
 - Item types can be shown or hidden from their type row
-- The right panel shows a rotatable 3D model of the selected boss (rooms and chests have none); "3D" collapses it, "+" opens a large resizable model window
+- The right panel shows a rotatable 3D model of the selected boss (rooms and chests have none)
 
 ## Included content
 

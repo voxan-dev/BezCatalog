@@ -14,8 +14,7 @@ Catalog.Defaults = {
       ["Y"] = 100
     },
     ["Scale"] = 1.0,
-    ["Cameras"] = {},
-    ["ShowModel"] = true
+    ["Cameras"] = {}
   },
   ["Character"] = {
     ["ItemTypes"] = {},

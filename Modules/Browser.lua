@@ -14,11 +14,6 @@ Browser.ItemColor = {
 -- Camera names used by Carbine's own addons; "HoverboardTarget" frames wide models (mounts)
 Browser.Cameras = { "Paperdoll", "Target", "HoverboardTarget", "Portrait", "Datachron" }
 
--- Width of the model panel; controls left of it move by this amount when it is collapsed
-Browser.ModelPanelWidth = 280
-Browser.ShiftRight = { "RightBackground", "ItemList", "ModeText", "ShowHiddenText" }
-Browser.ShiftBoth = { "ModeButton", "ShowHiddenButton" }
-
 function Browser:OnInitialize()
   self.Xml = XmlDoc.CreateFromFile("Forms/Browser.xml")
   if self.Xml == nil then
@@ -37,7 +32,6 @@ function Browser:OnDocumentReady()
   self.Window:FindChild("AdventureButton"):SetData("adventure")
   self.Window:FindChild("DungeonButton"):SetData("dungeon")
   self.Window:FindChild("RaidButton"):SetData("raid")
-  self.bPanelShown = true
   self:OnCategoryCheck(self, self.Window:FindChild("AdventureButton"))
 end
 
@@ -54,11 +48,7 @@ function Browser:Open()
     local form = Apollo.LoadForm(self.Xml, "CatalogBrowser", nil, self)
     local _, _, right, bottom = form:GetAnchorOffsets()
     form:Destroy()
-    if not self:IsModelShown() then
-      right = right - self.ModelPanelWidth
-    end
     self.Window:SetAnchorOffsets(left, top, left + right, top + bottom)
-    self:ApplyModelPanel(self:IsModelShown(), false)
     -- Scale option removed (buttons were not clickable at large scales)
     self.Window:SetScale(1.0)
     if Catalog.Options.Account.Locked then
@@ -76,7 +66,6 @@ function Browser:Close()
   if self.Window and self.Window:IsValid() then
     Settings:Close()
     Wishlist:Close()
-    self:OnModelLargeClose()
     self.Window:Show(false)
   end
 end
@@ -372,19 +361,12 @@ end
 
 -- Model viewer: shows the selected boss (rooms, chests and loot groups have no creature)
 function Browser:UpdateModel(boss)
-  self.CurrentBoss = boss
-  local panel = self.Window:FindChild("ModelPanel")
-  if panel ~= nil then
-    self:SetModel(panel, boss)
-  end
-  if self.LargeWindow and self.LargeWindow:IsValid() then
-    self:SetModel(self.LargeWindow, boss)
-  end
-end
-
-function Browser:SetModel(panel, boss)
   local Database = Catalog:GetModule("Database")
   local L = Apollo.GetPackage("Gemini:Locale-1.0").tPackage:GetLocale("Catalog", true)
+  local panel = self.Window:FindChild("ModelPanel")
+  if panel == nil then
+    return
+  end
   local model = panel:FindChild("BossModel")
   local creature = nil
   if boss ~= nil then
@@ -401,80 +383,20 @@ function Browser:SetModel(panel, boss)
     model:SetModelSequence(150)
     model:Show(true)
     panel:FindChild("BossModelName"):SetText(boss.name[Catalog:GetLocale()] or boss.name["enUS"])
-    if panel:FindChild("NoModelText") then
-      panel:FindChild("NoModelText"):Show(false)
-    end
+    panel:FindChild("NoModelText"):Show(false)
   else
     model:Show(false)
     panel:FindChild("BossModelName"):SetText("")
-    if panel:FindChild("NoModelText") then
-      panel:FindChild("NoModelText"):SetText(L["noModel"])
-      panel:FindChild("NoModelText"):Show(true)
-    end
+    panel:FindChild("NoModelText"):SetText(L["noModel"])
+    panel:FindChild("NoModelText"):Show(true)
   end
   panel:FindChild("CameraButton"):Show(creature ~= nil)
   panel:FindChild("RotateLeft"):Show(creature ~= nil)
   panel:FindChild("RotateRight"):Show(creature ~= nil)
 end
 
-function Browser:IsModelShown()
-  return Catalog.Options.Account.ShowModel ~= false
-end
-
--- Collapses or expands the model panel; bResize also changes the window width
-function Browser:ApplyModelPanel(bShow, bResize)
-  self.Window:FindChild("ModelToggleButton"):SetCheck(bShow)
-  if self.bPanelShown ~= bShow then
-    local delta = bShow and -self.ModelPanelWidth or self.ModelPanelWidth
-    for _, name in ipairs(self.ShiftRight) do
-      local control = self.Window:FindChild(name)
-      local l, t, r, b = control:GetAnchorOffsets()
-      control:SetAnchorOffsets(l, t, r + delta, b)
-    end
-    for _, name in ipairs(self.ShiftBoth) do
-      local control = self.Window:FindChild(name)
-      local l, t, r, b = control:GetAnchorOffsets()
-      control:SetAnchorOffsets(l + delta, t, r + delta, b)
-    end
-    if bResize then
-      local l, t, r, b = self.Window:GetAnchorOffsets()
-      self.Window:SetAnchorOffsets(l, t, r - delta, b)
-    end
-    self.bPanelShown = bShow
-  end
-  self.Window:FindChild("ModelPanel"):Show(bShow)
-end
-
-function Browser:OnToggleModelPanel(handler, control)
-  Catalog.Options.Account.ShowModel = control:IsChecked()
-  self:ApplyModelPanel(control:IsChecked(), true)
-  if not control:IsChecked() then
-    self.Window:FindChild("BossModel"):ToggleLeftSpin(false)
-    self.Window:FindChild("BossModel"):ToggleRightSpin(false)
-  end
-end
-
--- Large, freely resizable model window
-function Browser:OnModelEnlarge()
-  if self.LargeWindow == nil or not self.LargeWindow:IsValid() then
-    self.LargeWindow = Apollo.LoadForm(self.Xml, "CatalogModelLarge", nil, self)
-    local l, t, r = self.Window:GetAnchorOffsets()
-    local _, _, w, h = self.LargeWindow:GetAnchorOffsets()
-    self.LargeWindow:SetAnchorOffsets(r + 5, t, r + 5 + w, t + h)
-  end
-  self.LargeWindow:Show(true)
-  self:SetModel(self.LargeWindow, self.CurrentBoss)
-end
-
-function Browser:OnModelLargeClose()
-  if self.LargeWindow and self.LargeWindow:IsValid() then
-    self.LargeWindow:Destroy()
-  end
-  self.LargeWindow = nil
-end
-
-function Browser:OnCameraToggle(handler, control)
-  local model = control:GetParent():FindChild("BossModel")
+function Browser:OnCameraToggle()
+  local model = self.Window:FindChild("BossModel")
   local creature = model:GetData()
   if creature == nil then
     return
@@ -492,20 +414,20 @@ function Browser:OnCameraToggle(handler, control)
   model:SetCamera(cam)
 end
 
-function Browser:OnRotateLeft(handler, control)
-  control:GetParent():FindChild("BossModel"):ToggleRightSpin(true)
+function Browser:OnRotateLeft()
+  self.Window:FindChild("BossModel"):ToggleRightSpin(true)
 end
 
-function Browser:OnRotateLeftCancel(handler, control)
-  control:GetParent():FindChild("BossModel"):ToggleRightSpin(false)
+function Browser:OnRotateLeftCancel()
+  self.Window:FindChild("BossModel"):ToggleRightSpin(false)
 end
 
-function Browser:OnRotateRight(handler, control)
-  control:GetParent():FindChild("BossModel"):ToggleLeftSpin(true)
+function Browser:OnRotateRight()
+  self.Window:FindChild("BossModel"):ToggleLeftSpin(true)
 end
 
-function Browser:OnRotateRightCancel(handler, control)
-  control:GetParent():FindChild("BossModel"):ToggleLeftSpin(false)
+function Browser:OnRotateRightCancel()
+  self.Window:FindChild("BossModel"):ToggleLeftSpin(false)
 end
 
 function Browser:OnToggleHidden(handler, control)
