@@ -2,3 +2,4 @@
 *.tar.gz
 _data/
 __pycache__/
+*.zip
