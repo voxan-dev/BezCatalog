@@ -147,7 +147,7 @@ step("prime stats", function()
   assert(B.Window:FindChild("PrimeLevelButton"):IsShown(), "prime button hidden")
   Catalog.Options.Account.PrimeLevel = 150
   local t = B:GetPrimeText(Item.GetDataFromId(91419))
-  assert(t and t:find("706 Prop29") and t:find("1059 Prop47"), "prime values: "..tostring(t))
+  assert(t and t:find(">706 Prop29<") and t:find(">1059 Prop47<"), "prime values: "..tostring(t))
   B:OnPrimeLevel()
   assert(Catalog.Options.Account.PrimeLevel == 130, "cycle")
   B:OnBossSelect(nil, list[1]:FindChild("BossButton"))

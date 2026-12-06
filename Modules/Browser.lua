@@ -584,10 +584,11 @@ function Browser:OnPrimeLevel(handler, control)
     end
   end
   Catalog.Options.Account.PrimeLevel = nNext
-  self:UpdatePrimeLevel()
+  -- rebuild the rows: the client keeps a generated tooltip until its window is recreated
+  self:BuildItemList(self.Boss)
 end
 
--- Stats of a Prime item at the chosen item level, as text for the tooltip (nil if not a Prime item)
+-- Stats of a Prime item at the chosen item level, as AML for the tooltip (nil if not a Prime item)
 function Browser:GetPrimeText(item)
   if self.Boss == nil or not self.Boss.prime then
     return nil
@@ -600,7 +601,7 @@ function Browser:GetPrimeText(item)
     return nil
   end
   local L = GetL()
-  local tLines = { string.format(L["primeStats"], nLevel) }
+  local tLines = { string.format('<P Font="CRB_InterfaceSmall" TextColor="UI_TextHoloTitle">%s</P>', string.format(L["primeStats"], nLevel)) }
   for i = 2, #tStats - 1, 2 do
     local eProperty, fShare = tStats[i], tStats[i + 1]
     local fValue = fBudget * tStats[1] * fShare
@@ -608,9 +609,33 @@ function Browser:GetPrimeText(item)
       fValue = fValue * 0.15
     end
     local strName = Item.GetPropertyName(eProperty) or tostring(eProperty)
-    table.insert(tLines, string.format("%d %s", math.floor(fValue), strName))
+    table.insert(tLines, string.format('<P Font="CRB_InterfaceMedium_B" TextColor="ff2fdc02">%d %s</P>', math.floor(fValue), strName))
   end
-  return table.concat(tLines, "\n")
+  return table.concat(tLines, "")
+end
+
+-- Adds the computed Prime stats as an extra block at the end of the item tooltip
+function Browser:AddPrimeBlock(wndTooltip, strAml)
+  if wndTooltip == nil or strAml == nil then
+    return
+  end
+  local wndItems = wndTooltip:FindChild("Items")
+  if wndItems == nil then
+    return
+  end
+  local wnd = Apollo.LoadForm("ui\\Tooltips\\TooltipsForms.xml", "ItemTooltip_Flavor", wndItems, self)
+  local wndText = wnd and wnd:FindChild("ItemTooltip_FlavorML")
+  if wndText == nil then
+    return
+  end
+  wndText:SetAML(strAml)
+  local _, nTextHeight = wndText:SetHeightToContentHeight()
+  local nLeft, nTop, nRight, nBottom = wnd:GetAnchorOffsets()
+  local nHeight = nTextHeight + 23
+  wnd:SetAnchorOffsets(nLeft, nTop, nRight, nTop + nHeight)
+  wndItems:ArrangeChildrenVert(0)
+  nLeft, nTop, nRight, nBottom = wndTooltip:GetAnchorOffsets()
+  wndTooltip:SetAnchorOffsets(nLeft, nTop, nRight, nBottom + nHeight)
 end
 
 function Browser:OnModeChange(handler, control)
@@ -771,10 +796,10 @@ end
 function Browser:OnGenerateTooltip(handler, control)
   local item = control:GetParent():GetData()
   local equipped = item:GetEquippedItemForItemType()
-  Tooltip.GetItemTooltipForm(self, control, item, {
+  local wndTooltip = Tooltip.GetItemTooltipForm(self, control, item, {
     bPrimary = true,
     bSelling = false,
-    itemCompare = equipped,
-    strAppend = self:GetPrimeText(item)
+    itemCompare = equipped
   })
+  self:AddPrimeBlock(wndTooltip, self:GetPrimeText(item))
 end
