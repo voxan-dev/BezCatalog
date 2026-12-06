@@ -1,3 +1,8 @@
+<img width="877" height="571" alt="image" src="https://github.com/user-attachments/assets/e6eb1284-6c62-43c0-b5a8-8ffd7311bff6" />
+<img width="878" height="573" alt="image" src="https://github.com/user-attachments/assets/41f741b7-2d9b-4c03-8daf-0b58459be144" />
+<img width="885" height="563" alt="image" src="https://github.com/user-attachments/assets/a0ff08e8-3d4f-4863-a626-28bcae5af437" />
+
+
 # BezCatalog
 
 **English** · [Deutsch](README.de.md) · [Français](README.fr.md)
