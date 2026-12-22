@@ -3,7 +3,7 @@
 <img width="885" height="563" alt="image" src="https://github.com/user-attachments/assets/a0ff08e8-3d4f-4863-a626-28bcae5af437" />
 
 
-# BezCatalog
+# NexCatalog
 
 **English** · [Deutsch](README.de.md) · [Français](README.fr.md)
 
@@ -15,7 +15,7 @@ Based on the **Catalog** addon by Zhevron (Thomas Lokshall, 2014, API 9).
 
 ## Installation
 
-1. Download `Catalog-<version>.zip` from the [releases](https://github.com/voxan-dev/BezCatalog/releases).
+1. Download `Catalog-<version>.zip` from the [releases](https://github.com/voxan-dev/NexCatalog/releases).
 2. Extract it to `%APPDATA%\NCSOFT\WildStar\Addons\`, so there is a `Catalog` folder containing `toc.xml`.
 3. In game, run `/reloadui` or log in again.
 
