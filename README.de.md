@@ -1,4 +1,4 @@
-# BezCatalog
+# NexCatalog
 
 [English](README.md) · **Deutsch** · [Français](README.fr.md)
 
@@ -10,7 +10,7 @@ Basiert auf dem Addon **Catalog** von Zhevron (Thomas Lokshall, 2014, API 9).
 
 ## Installation
 
-1. Die Datei `Catalog-<Version>.zip` aus den [Releases](https://github.com/voxan-dev/BezCatalog/releases) laden.
+1. Die Datei `Catalog-<Version>.zip` aus den [Releases](https://github.com/voxan-dev/NexCatalog/releases) laden.
 2. Entpacken nach `%APPDATA%\NCSOFT\WildStar\Addons\`, sodass dort ein Ordner `Catalog` mit der `toc.xml` liegt.
 3. Im Spiel `/reloadui` oder neu einloggen.
 
