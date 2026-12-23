@@ -41,6 +41,7 @@ the loot can also be filtered by item type.
 - **Star**: add the item to the wishlist; an alert pops up when it drops
 - Item types can be shown or hidden from their type row
 - The map tab shows the client's own instance map (experimental; levels can be switched with the arrows)
+- **Language:** Auto (game client), Deutsch, English or Français – switch it in the settings window; the choice is saved account-wide and applies immediately.
 
 ## Included content
 

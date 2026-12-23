@@ -39,6 +39,53 @@ function Settings:Localize()
   local GeminiLocale = Apollo.GetPackage("Gemini:Locale-1.0").tPackage
   local L = GeminiLocale:GetLocale("Catalog", true)
   GeminiLocale:TranslateWindow(L, self.Window)
+  self:UpdateLanguageButton()
+end
+
+-- Beschriftung des Sprachknopfs: "Sprache: Auto (Deutsch)" / "Sprache: English"
+function Settings:UpdateLanguageButton()
+  local L = Apollo.GetPackage("Gemini:Locale-1.0").tPackage:GetLocale("Catalog", true)
+  local button = self.Window:FindChild("LanguageButton")
+  local setting = Catalog.Options.Account.Language
+  local name = Catalog.LanguageNames[setting]
+  if name == nil then
+    name = L["langAuto"].." ("..(Catalog.LanguageNames[Catalog:GetLocale()] or "English")..")"
+  end
+  button:SetText(L["language"]..": "..name)
+  button:SetTooltip(L["langTip"])
+end
+
+-- Nächste Sprache: auto -> deDE -> enUS -> frFR -> auto
+function Settings:OnLanguageClick(handler, control)
+  local choices = Catalog.LanguageChoices
+  local current = Catalog.Options.Account.Language
+  local nextIndex = 1
+  for i, v in ipairs(choices) do
+    if v == current then
+      nextIndex = (i % #choices) + 1
+    end
+  end
+  Catalog:SetLanguage(choices[nextIndex])
+  -- Fenster erst nach dem Klick neu aufbauen (der Knopf gehört zum alten Fenster)
+  self.RebuildTimer = ApolloTimer.Create(0.05, false, "OnRebuildTimer", self)
+end
+
+-- Alle Fenster neu laden, damit die Beschriftungen die neue Sprache bekommen
+function Settings:OnRebuildTimer()
+  local Browser = Catalog:GetModule("Browser")
+  local Wishlist = Catalog:GetModule("Wishlist")
+  local bBrowser = Browser.Window ~= nil and Browser.Window:IsValid() and Browser.Window:IsShown()
+  for _, module in ipairs({ Browser, Wishlist, self }) do
+    if module.Window ~= nil and module.Window:IsValid() then
+      module.Window:Destroy()
+    end
+    module:OnDocumentReady()
+  end
+  if bBrowser then
+    Browser:Open()
+    Browser.Window:FindChild("SettingsButton"):SetCheck(true)
+    self:Open()
+  end
 end
 
 function Settings:Position()

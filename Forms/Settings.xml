@@ -6,6 +6,9 @@
             <Event Name="ButtonCheck" Function="OnToggleLocked"/>
             <Event Name="ButtonUncheck" Function="OnToggleLocked"/>
         </Control>
+        <Control Name="LanguageButton" Class="Button" Base="CRB_Basekit:kitBtn_List_MetalNoEdge" LAnchorPoint="0" LAnchorOffset="60" TAnchorPoint="0" TAnchorOffset="170" RAnchorPoint="1" RAnchorOffset="-53" BAnchorPoint="0" BAnchorOffset="210" RelativeToClient="0" DrawAsCheckbox="0" TooltipType="OnCursor" DT_VCENTER="1" Font="CRB_Button" ButtonType="PushButton" BGColor="white" TextColor="white" TooltipColor="" Tooltip="" NormalTextColor="UI_BtnTextGoldListNormal" PressedTextColor="UI_BtnTextGoldListPressed" FlybyTextColor="UI_BtnTextGoldListFlyBy" PressedFlybyTextColor="UI_BtnTextGoldListPressedFlyBy" DisabledTextColor="UI_BtnTextGoldListDisabled" Text="" TextId="" DT_CENTER="1">
+            <Event Name="ButtonSignal" Function="OnLanguageClick"/>
+        </Control>
         <Control Class="Window" LAnchorPoint="0" LAnchorOffset="170" TAnchorPoint="0" TAnchorOffset="230" RAnchorPoint="1" RAnchorOffset="-160" BAnchorPoint="1" BAnchorOffset="-50" RelativeToClient="1" Font="CRB_InterfaceSmall_O" Text="" BGColor="UI_WindowBGDefault" TextColor="UI_WindowTextDefault" Template="Default" TooltipType="OnCursor" Name="VersionText" TooltipColor="" DT_VCENTER="1" DT_CENTER="1"/>
     </Form>
 </Forms>
