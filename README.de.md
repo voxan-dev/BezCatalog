@@ -8,7 +8,7 @@ Gedacht für [Bezgelor](https://github.com/voxan-dev/bezgelor)-Server, läuft ab
 
 Basiert auf dem Addon **Catalog** von Zhevron (Thomas Lokshall, 2014, API 9).
 
-![Vorschau von NexCatalog: Instanz-Journal und Beuteansicht (Deutsch)](docs/preview.de.png)
+![Vorschau von NexCatalog: Instanz-Journal und Beuteansicht](docs/preview.en.png)
 
 *Vorschau, gezeichnet aus dem Fensteraufbau und den Farben des Addons (kein Screenshot); Startseite des Instanz-Journals und Beuteansicht einer Instanz, die Kachelbilder sind Farbflächen.*
 
