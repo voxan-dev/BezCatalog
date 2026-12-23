@@ -36,6 +36,7 @@ die Beute lässt sich zusätzlich nach Gegenstandsart filtern.
 - **Stern**: Item auf die Wunschliste; fällt es, erscheint ein Alarm
 - Item-Typen lassen sich über die Typ-Zeile ein- und ausblenden
 - Der Karten-Reiter zeigt die Instanzkarte des Clients (experimentell; Ebenen mit den Pfeilen wechseln)
+- **Sprache:** Auto (Spielclient), Deutsch, English oder Français – im Einstellungsfenster umschaltbar; die Wahl wird accountweit gespeichert und wirkt sofort.
 
 ## Enthaltene Inhalte
 

@@ -36,6 +36,7 @@ le butin peut aussi être filtré par type d'objet.
 - **Étoile** : ajouter l'objet à la liste de souhaits ; une alerte s'affiche quand il tombe
 - Les types d'objets peuvent être affichés ou masqués depuis leur ligne de type
 - L'onglet Carte affiche la carte d'instance du client (expérimental ; changer de niveau avec les flèches)
+- **Langue :** Auto (client du jeu), Deutsch, English ou Français – à changer dans la fenêtre des réglages ; le choix est enregistré pour le compte et s'applique immédiatement.
 
 ## Contenu inclus
 

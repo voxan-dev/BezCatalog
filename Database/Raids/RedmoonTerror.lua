@@ -63,7 +63,7 @@ Database.tEntries["RedmoonTerror"] = {
       },
     },
     {
-      ["name"] = { ["enUS"] = "Mordechai Redmoon" },
+      ["name"] = { ["enUS"] = "Mordechai Redmoon", ["deDE"] = "Mordechai Rotmond", ["frFR"] = "Mordechaï Rougelune" },
       ["drops"] = {
         90272,
         90281,
@@ -107,7 +107,7 @@ Database.tEntries["RedmoonTerror"] = {
       },
     },
     {
-      ["name"] = { ["enUS"] = "Laveka the Dark-Hearted" },
+      ["name"] = { ["enUS"] = "Laveka the Dark-Hearted", ["deDE"] = "Laveka, das schwarze Herz", ["frFR"] = "Laveka Sombrecœur" },
       ["drops"] = {
         90184,
         90191,

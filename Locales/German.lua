@@ -1,28 +1,31 @@
-local L = Apollo.GetPackage("Gemini:Locale-1.0").tPackage:NewLocale("Catalog", "deDE")
-if not L then
-  return
-end
+-- Texte (German); werden über Catalog:RegisterStrings abgelegt und von Catalog:ApplyLanguage geladen.
+local Catalog = Apollo.GetPackage("Gemini:Addon-1.1").tPackage:GetAddon("Catalog")
 
-L["lock"] = "Fenster sperren"
-L["showHidden"] = "Zeige versteckte"
-L["wishlist"] = "Wunschliste"
-L["addWishlist"] = "Auf die Wunschliste"
-L["dropWishlist"] = "Wunschlisten Gegenstand gefallen!"
-L["alertWishlist"] = "Klicken um Alarm abzuschalten"
-L["home"] = "Übersicht"
-L["sort"] = "Sortierung"
-L["sortLevel"] = "Stufe"
-L["sortName"] = "Name"
-L["overview"] = "Übersicht"
-L["loot"] = "Beute"
-L["map"] = "Karte"
-L["allTypes"] = "Alle Gegenstandsarten"
-L["level"] = "Stufe"
-L["bosses"] = "Bosse"
-L["pickBoss"] = "Wähle links einen Boss, um seine Beute zu sehen."
-L["noLoot"] = "Für diesen Boss gibt es noch keine Beutedaten."
-L["noMap"] = "Für diese Instanz gibt es keine Karte."
-L["noResults"] = "Nichts gefunden."
-L["primeLevel"] = "Prime-Itemstufe: %d"
-L["primeStats"] = "Bei Itemstufe %d (berechnet, Abweichung 1-2 möglich):"
-L["noData"] = "Für diese Instanz gibt es noch keine Bosse und Beutedaten."
+Catalog:RegisterStrings("deDE", {
+  ["lock"] = "Fenster sperren",
+  ["showHidden"] = "Zeige versteckte",
+  ["wishlist"] = "Wunschliste",
+  ["addWishlist"] = "Auf die Wunschliste",
+  ["dropWishlist"] = "Wunschlisten Gegenstand gefallen!",
+  ["alertWishlist"] = "Klicken um Alarm abzuschalten",
+  ["home"] = "Übersicht",
+  ["sort"] = "Sortierung",
+  ["sortLevel"] = "Stufe",
+  ["sortName"] = "Name",
+  ["overview"] = "Übersicht",
+  ["loot"] = "Beute",
+  ["map"] = "Karte",
+  ["allTypes"] = "Alle Gegenstandsarten",
+  ["level"] = "Stufe",
+  ["bosses"] = "Bosse",
+  ["pickBoss"] = "Wähle links einen Boss, um seine Beute zu sehen.",
+  ["noLoot"] = "Für diesen Boss gibt es noch keine Beutedaten.",
+  ["noMap"] = "Für diese Instanz gibt es keine Karte.",
+  ["noResults"] = "Nichts gefunden.",
+  ["primeLevel"] = "Prime-Itemstufe: %d",
+  ["primeStats"] = "Bei Itemstufe %d (berechnet, Abweichung 1-2 möglich):",
+  ["noData"] = "Für diese Instanz gibt es noch keine Bosse und Beutedaten.",
+  ["language"] = "Sprache",
+  ["langAuto"] = "Auto",
+  ["langTip"] = "Sprache des Addons: Auto (Spielclient), Deutsch, English oder Français.",
+})

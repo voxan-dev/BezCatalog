@@ -82,7 +82,7 @@ function Catalog:NewModule(n) local m = {}; self.modules[n] = m; return m end
 function Catalog:GetModule(n) return self.modules[n] end
 local L = setmetatable({}, { __index = function(t, k) return nil end })
 local Locale = {}
-function Locale:NewLocale(_, loc, def) if loc == "deDE" then return L end return {} end
+function Locale:NewLocale(_, loc, def) return {} end
 function Locale:GetLocale() return L end
 function Locale:TranslateWindow() end
 local pkgs = {
@@ -99,6 +99,17 @@ end
 local toc = io.open(ROOT.."/toc.xml"):read("a")
 for f in toc:gmatch('<Script Name="([^"]+)"') do
   if not f:find("^Libs/") then load(f) end
+end
+-- Sprache: Standard (Clientsprache der Mock = Deutsch), Wechsel auf Franzoesisch und Englisch
+Catalog.Options = Catalog.Defaults
+Catalog:ApplyLanguage()
+assert(L["sort"] == "Sortierung", "de erwartet")
+Catalog:SetLanguage("frFR"); assert(L["sort"] == "Tri", "fr erwartet")
+Catalog:SetLanguage("enUS"); assert(L["sort"] == "Sort", "en erwartet")
+Catalog:SetLanguage("bogus"); assert(Catalog.Options.Account.Language == "auto")
+assert(L["sort"] == "Sortierung", "auto = de")
+for _, loc in ipairs({ "enUS", "deDE", "frFR" }) do
+  for k in pairs(Catalog.Strings.enUS) do assert(Catalog.Strings[loc][k], loc.." fehlt "..k) end
 end
 -- every locale key used in Browser.lua must exist in German
 local src = io.open(ROOT.."/Modules/Browser.lua"):read("a")
