@@ -13,6 +13,10 @@ Made for [Bezgelor](https://github.com/voxan-dev/bezgelor) servers, but works wi
 
 Based on the **Catalog** addon by Zhevron (Thomas Lokshall, 2014, API 9).
 
+![Preview of NexCatalog: instance journal and loot view (English)](docs/preview.en.png)
+
+*Preview drawn from the addon's own window layout and colours (not a screenshot); instance journal start page and the loot view of an instance; tile images are colour fields.*
+
 ## Installation
 
 1. Download `Catalog-<version>.zip` from the [releases](https://github.com/voxan-dev/NexCatalog/releases).

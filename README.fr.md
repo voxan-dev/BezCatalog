@@ -8,6 +8,10 @@ Conçu pour les serveurs [Bezgelor](https://github.com/voxan-dev/bezgelor), mais
 
 Basé sur l'addon **Catalog** de Zhevron (Thomas Lokshall, 2014, API 9).
 
+![Aperçu de NexCatalog : journal d'instances et vue du butin (français)](docs/preview.fr.png)
+
+*Aperçu dessiné à partir de la mise en page et des couleurs de l'addon (pas une capture d'écran) ; page d'accueil du journal d'instances et vue du butin d'une instance ; les images des tuiles sont des aplats de couleur.*
+
 ## Installation
 
 1. Téléchargez `Catalog-<version>.zip` depuis les [releases](https://github.com/voxan-dev/NexCatalog/releases).
